@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo kartaraya.id</title>
+<meta name="claude:search" content="Demo web kartaraya.id, album foto dan buku ucapan tamu berbasis QR. Pengunjung mencoba mengisi nama, mengambil foto dengan kuota, menulis ucapan, dan membuka galeri. Tampilan hangat ivory, cokelat espresso, dan champagne.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Gilda+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 280 214"><path d="M88 20 L24 41 Q8 47 13 63 L54 185 Q59 200 72 197" fill="none" stroke="#B99A78" stroke-width="18"/><rect x="88" y="27" width="112" height="166" rx="22" fill="none" stroke="#B99A78" stroke-width="20" transform="rotate(10 144 110)"/><path d="M117 30C142 72 151 130 162 195L131 190C132 130 129 78 117 30Z" fill="#B99A78"/><path d="M247 1C250 21 257 28 277 31C257 34 250 41 247 61C244 41 237 34 217 31C237 28 244 21 247 1Z" fill="currentColor"/></symbol></svg>
+<header class="wrap">
+  <div class="brand"><svg width="48" height="37" aria-hidden="true"><use href="#logo"/></svg>kartaraya.id</div>
+  <a class="btn" href="#demo">Coba demo</a>
+</header>
+<section class="wrap hero">
+  <div>
+    <h1>Setiap tamu punya cerita. Kumpulkan dalam satu album.</h1>
+    <p>Album foto candid dan buku ucapan digital berbasis QR untuk lamaran, pernikahan, dan momen spesial lainnya. Tanpa install aplikasi.</p>
+    <div class="acts"><a class="btn solid" href="#demo">Coba jadi tamu</a><a class="btn" href="#paket">Lihat paket</a><a class="btn" href="#kegunaan">Kegunaan</a></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <div class="pol" style="left:0;top:50px;transform:rotate(-9deg)"><i></i><span>akad</span></div>
+    <div class="pol" style="left:28%;top:10px;transform:rotate(3deg)"><i style="background:linear-gradient(200deg,var(--cream),var(--sand))"></i><span>resepsi</span></div>
+    <div class="pol" style="right:0;top:66px;transform:rotate(10deg)"><i style="background:linear-gradient(150deg,var(--gold),var(--ink))"></i><span>keluarga</span></div>
+  </div>
+</section>
+<section class="wrap" style="padding-top:64px;padding-bottom:64px" id="kegunaan">
+  <h2>Kegunaan kartaraya.id</h2>
+  <div class="uses">
+    <div><h3>Untuk pengantin</h3><p>Melihat momen spontan yang tidak tertangkap fotografer resmi.</p></div>
+    <div><h3>Untuk tamu</h3><p>Berbagi foto dan doa tanpa install aplikasi atau buat akun.</p></div>
+    <div><h3>Untuk WO dan vendor</h3><p>Layanan tambahan yang bisa ditawarkan ke klien.</p></div>
+    <div><h3>Lamaran dan pernikahan</h3><p>Album tamu dan buku ucapan dalam satu tempat.</p></div>
+    <div><h3>Ulang tahun, wisuda, reuni</h3><p>Kumpulkan foto dari semua orang tanpa menagih di grup chat.</p></div>
+    <div><h3>Acara kantor dan farewell</h3><p>Ucapan tim dan foto kegiatan tersimpan rapi.</p></div>
+  </div>
+</section>
+
+<section class="how"><div class="wrap">
+  <h2>Cara kerjanya</h2>
+  <ol class="steps"><li><b>1. Scan</b>Tamu memindai QR di kartu meja.</li><li><b>2. Jepret</b>Isi nama, lalu ambil atau unggah foto.</li><li><b>3. Kirim ucapan</b>Tulis doa dan pesan.</li><li><b>4. Kenang</b>Semua terkumpul di satu galeri.</li></ol>
+</div></section>
+<section class="wrap demo" id="demo">
+  <div data-skin="warm" class="screen">
+  <form class="phone" id="join">
+    <svg width="90" height="69" style="margin:40px auto 0" aria-hidden="true"><use href="#logo"/></svg>
+    <h3 class="evName"></h3>
+    <p>Abadikan momen dari sudut pandangmu.</p>
+    <label for="nama">Namamu</label><input id="nama" maxlength="30" autocomplete="name" placeholder="Contoh: Sinta">
+    <button class="solid">Masuk ke acara</button>
+    <p class="msg" id="joinMsg" role="status"></p>
+  </form>
+  <form class="phone" id="cam" hidden>
+    <h3 id="halo">Halo</h3>
+    <div class="quota" id="quota" aria-hidden="true"></div>
+    <p id="sisa"></p>
+    <div class="drop" id="drop"></div>
+    <div class="chips" id="filters" aria-label="Filter foto"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <button type="button" class="gold" id="pick">Ambil atau pilih foto</button>
+    <label for="ucapan">Ucapan dan doa</label><textarea id="ucapan" rows="3" maxlength="200" placeholder="Tulis ucapanmu"></textarea>
+    <div class="chips" id="quick" aria-label="Ucapan cepat"></div>
+    <button class="solid">Kirim ke album</button>
+    <button type="button" id="out">Ganti nama tamu</button>
+    <p class="msg" id="camMsg" role="status"></p>
+  </form>
+  </div>
+  <div class="side">
+    <div class="tabs"><button type="button" id="tabGuest" aria-pressed="true">Galeri tamu</button><button type="button" id="tabHost" aria-pressed="false">Panel tuan rumah</button></div>
+    <div id="host" hidden>
+      <div class="field"><label for="evInput">Nama acara</label><input id="evInput" maxlength="40"></div>
+      <div class="field"><label for="skin">Tema halaman</label><select id="skin"><option value="warm">Editorial Warm</option><option value="romantic">Romantic Soft</option><option value="playful">Playful Bold</option><option value="minimal">Clean Minimal</option><option value="nusantara">Nusantara</option></select></div>
+      <div class="field"><label for="max">Kuota foto per tamu</label><select id="max"><option>3</option><option>5</option><option>10</option><option>15</option></select></div>
+      <div class="acts"><button type="button" id="reveal" aria-pressed="false">Aktifkan Mode Reveal</button><button type="button" id="zip">Unduh album (ZIP)</button><button type="button" id="reset">Ulangi demo</button></div>
+      <p class="msg" id="hostMsg" role="status"></p>
+    </div>
+    <div class="stats"><div><b id="sFoto">0</b>foto</div><div><b id="sTamu">0</b>tamu</div><div><b id="sUcap">0</b>ucapan</div></div>
+    <p class="note" id="revealNote" hidden></p>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:16px">Demo: foto dan ucapan hanya tersimpan di perangkat ini.</p>
+  </div>
+</section>
+
+<section class="wrap two" id="kartuqr">
+  <div>
+    <h2>Buat kartu meja QR</h2>
+    <p style="margin:14px 0 20px">Masukkan tautan acara. QR dan nama acara langsung tampil di kartu, mengikuti tema yang dipilih.</p>
+    <div class="field"><label for="link">Tautan acara</label><input id="link" type="url" value="https://instagram.com/kartaraya.id"></div>
+    <div class="acts"><button type="button" id="dl">Unduh QR (SVG)</button></div>
+    <p class="msg" id="qrMsg" role="status"></p>
+  </div>
+  <div class="qrcard" data-skin="warm">
+    <svg width="70" height="54" aria-hidden="true"><use href="#logo"/></svg>
+    <h3 class="evName"></h3>
+    <p>Abadikan Momen dari Sudut Pandangmu</p>
+    <div class="qrbox" id="qr" role="img" aria-label="Kode QR tautan acara"></div>
+    <p><b>Scan → Jepret → Kirim Ucapan</b></p>
+    <p style="font-size:14px">@kartaraya.id · Tanpa install aplikasi</p>
+  </div>
+</section>
+
+<section class="plans" id="paket"><div class="wrap">
+  <h2>Pilih paket acaramu</h2>
+  <p>Bayar per acara. Harga perkiraan, konfirmasi lewat DM.</p>
+  <div class="pg">
+    <div class="plan"><h3>Mini</h3><p class="price">Rp199.000</p><ul><li>Sampai 30 tamu</li><li>10 foto per tamu</li><li>Album dan ucapan</li><li>Template kartu QR</li><li>Unduh ZIP, arsip 30 hari</li></ul></div>
+    <div class="plan best"><h3>Signature, andalan</h3><p class="price">Rp499.000</p><ul><li>Sampai 200 tamu</li><li>15 foto per tamu</li><li>Mode Reveal</li><li>Moderasi oleh tuan rumah</li><li>Desain kartu QR senada</li><li>Unduh ZIP, arsip 6 bulan</li></ul></div>
+    <div class="plan"><h3>Custom</h3><p class="price">Mulai Rp1 juta</p><ul><li>Jumlah tamu sesuai acara</li><li>Kuota foto fleksibel</li><li>Voice note dan PIN acara</li><li>Branding sesuai identitas</li><li>Arsip 12 bulan</li></ul></div>
+  </div>
+  <h3>Tambahan</h3>
+  <ul class="adds"><li>Voice note<b>Rp100.000</b></li><li>Perpanjang arsip 6 bulan<b>Rp75.000</b></li><li>e-Book ucapan<b>Rp150.000</b></li><li>Branding penuh<b>Rp250.000</b></li><li>Cetak kartu QR, per kartu<b>mulai Rp15.000</b></li><li>Panel moderasi (Mini)<b>Rp50.000</b></li></ul>
+</div></section>
+<section class="wrap two" id="hitung">
+  <div>
+    <h2>Paket mana yang cocok?</h2>
+    <div class="field" style="margin-top:20px"><label for="guests">Perkiraan jumlah tamu</label><input id="guests" type="number" min="1" max="5000" value="100"></div>
+    <label class="check"><input type="checkbox" id="cReveal">Perlu Mode Reveal</label>
+    <label class="check"><input type="checkbox" id="cVoice">Voice note</label>
+    <label class="check"><input type="checkbox" id="cBook">e-Book ucapan</label>
+    <div class="field"><label for="cards">Jumlah kartu QR dicetak</label><input id="cards" type="number" min="0" max="500" value="0"></div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="wrap faq">
+  <h2>Pertanyaan umum</h2>
+  <details open><summary>Apakah tamu perlu install aplikasi?</summary><p>Tidak. Cukup scan QR dengan kamera HP, halaman terbuka di browser.</p></details>
+  <details><summary>Bisakah foto disembunyikan sampai besok pagi?</summary><p>Bisa dengan Mode Reveal di paket Signature dan Custom.</p></details>
+  <details><summary>Bagaimana kalau ada foto yang tidak pantas?</summary><p>Tuan rumah atau WO bisa menyembunyikan atau menghapusnya lewat moderasi.</p></details>
+  <details><summary>Bagaimana kalau sinyal di lokasi lemah?</summary><p>Foto diperkecil di HP tamu sebelum dikirim. Uji coba di lokasi tetap disarankan.</p></details>
+</section>
+<footer>
+  <h2>Punya acara dalam waktu dekat?</h2>
+  <p>Kirim DM “KARTARAYA” ke Instagram <b>@kartaraya.id</b></p>
+  <p style="letter-spacing:5px;font-size:15px">capture · cherish · together</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
