@@ -1,6 +1,6 @@
 // kartaraya.id - demo aplikasi tamu. Data disimpan di browser pengunjung.
-const CATALOG = 'https://claude.ai/artifact/KzSjE1zD7xnRSEc4MKLSrd'; // ganti setelah katalog online
-const KEY = 'kartaraya-demo';
+const CATALOG = 'catalog.html'; // ganti setelah katalog online
+const KEY = 'kartaraya-v3-' + (new URLSearchParams(location.search).get('theme') || '01');
 
 // [no, nama, latar, teks, aksen, teks tombol, font judul, font isi, cocok untuk, kelompok]
 const P = [
@@ -32,7 +32,7 @@ const SAMPLES = [
 ];
 
 const $ = id => document.getElementById(id);
-const fresh = () => ({ name: '', photos: [], reveal: false, event: 'Ayu & Bima', palette: '01', layout: 'romantic', max: 5, view: 'cam' });
+const fresh = () => ({ name: '', photos: [], reveal: false, event: 'Ayu & Bima', palette: P.some(p => p[0] === new URLSearchParams(location.search).get('theme')) ? new URLSearchParams(location.search).get('theme') : '01', layout: 'romantic', max: 5, view: 'cam' });
 let S = fresh(), raw = null, filter = 'Asli', qrSvg = '';
 
 function save() {
@@ -108,7 +108,7 @@ function theme() {
   font(p[6]); font(p[7]);
   [['--bg', p[2]], ['--tx', p[3]], ['--ac', p[4]], ['--on', p[5]], ['--hf', `'${p[6]}', serif`], ['--bf', `'${p[7]}', sans-serif`]]
     .forEach(([k, v]) => a.style.setProperty(k, v));
-  a.dataset.layout = S.layout;
+  a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
 }
 function drawQR() {
   if (!window.qrcode) { $('qr').textContent = 'QR gagal dimuat'; return; }
@@ -116,7 +116,7 @@ function drawQR() {
     const q = qrcode(0, 'M');
     q.addData(unescape(encodeURIComponent($('link').value.trim() || 'https://instagram.com/kartaraya.id')));
     q.make();
-    qrSvg = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    qrSvg = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true });
     $('qr').innerHTML = qrSvg; $('hostMsg').textContent = '';
   } catch (e) { $('hostMsg').textContent = 'Tautan terlalu panjang.'; }
 }
@@ -211,7 +211,7 @@ $('zip').onclick = async () => {
 };
 // Pratinjau claude.ai memblokir unduhan
 if (window.claude) { $('dl').hidden = true; $('zip').hidden = true; }
-$('catalog').href = CATALOG;
+$('catalog').href = CATALOG; $('link').value = location.href.split('#')[0];
 
 /* ---------- Mulai ---------- */
 function start(data) {

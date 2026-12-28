@@ -1,14 +1,6 @@
-DEMO KARTARAYA.ID (versi 2)
-
-Cara mengganti di VS Code
-  1. Ekstrak ZIP ini.
-  2. Salin index.html, style.css, app.js ke folder proyek lama, lalu pilih "Replace".
-  3. Buka index.html (atau Go Live) dan muat ulang dengan Ctrl+Shift+R / Cmd+Shift+R.
-
-Yang bisa diubah di app.js
-  CATALOG   alamat katalog
-  QUICK     ucapan cepat
-  SAMPLES   contoh galeri
-  P         18 palet warna
-
-Ini demo: data hanya tersimpan di perangkat pengunjung. Belum ada server.
+KARTARAYA.ID V3.1 — IDENTITAS RESMI
+Ekstrak seluruh isi ZIP ke folder proyek GitHub Pages, termasuk brand/. Commit dan push.
+index.html = demo; catalog.html = katalog.
+Aset resmi disalin utuh dari Logo_kartaraya.zip. Panduan: brand/PETUNJUK_PENEMPATAN.txt.
+Logo horizontal untuk header, halaman tamu, kartu QR; logo bertumpuk untuk footer katalog; favicon resmi untuk kedua halaman.
+Tema acara tetap terpisah dari identitas brand. Data demo lokal, tidak sinkron antar perangkat. QR dan ekspor ZIP memerlukan CDN.

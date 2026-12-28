@@ -1,0 +1,32 @@
+PETUNJUK PENEMPATAN LOGO KARTARAYA.ID
+
+PNG = langsung dipakai (Instagram, WhatsApp, Canva).
+SVG = percetakan dan website (tetap tajam di ukuran apa pun).
+
+01_Foto_profil
+  Pakai di: foto profil Instagram dan WhatsApp Business.
+02_Logo_horizontal
+  Pakai di: header website dan halaman tamu, header katalog, kartu meja QR.
+  "latar-terang" untuk latar krem/putih, "latar-gelap" untuk latar cokelat atau foto gelap.
+  Lebar minimal: 30 mm (cetak), 180 px (layar).
+03_Logo_bertumpuk
+  Pakai di: sampul katalog/proposal WO, kemasan, kartu terima kasih.
+  Jangan dipakai terlalu kecil karena tagline tidak terbaca.
+04_Ikon
+  champagne: hiasan dan aksen di latar terang.
+  espresso: stempel, emboss, cetak satu warna.
+  ivory: di atas latar gelap atau foto.
+05_Favicon_website
+  Pakai di: ikon tab browser dan pintasan halaman.
+06_Watermark
+  Pakai di: preview desain klien dan foto galeri.
+  Taruh di kanan bawah, lebar 10-15% foto, transparansi 50-70%.
+  espresso untuk foto terang, ivory untuk foto gelap.
+07_Sorotan_Instagram
+  Sampul untuk 4 sorotan: Info, Cara Kerja, Preview, FAQ.
+  Cara: Edit sorotan > Edit sampul > pilih gambar dari galeri.
+
+ATURAN UMUM
+- Sisakan ruang kosong di sekeliling logo, kira-kira selebar bintangnya.
+- Jangan digepengkan, diputar, diberi bayangan, atau diganti warnanya.
+- Warna: #302723 (cokelat tua), #F6F1E8 (ivory), #B99A78 (champagne).
