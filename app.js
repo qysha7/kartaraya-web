@@ -4,21 +4,22 @@ const guestMode = new URLSearchParams(location.search).get('mode') === 'guest';
 const KEY = 'kartaraya-v4-' + (guestMode ? 'guest-' : 'demo-') + (new URLSearchParams(location.search).get('theme') || '01');
 
 // [no, nama, latar, teks, aksen, teks tombol, font judul, font isi, cocok untuk, kelompok]
+const SIGNATURE = {"01": ["Ivory Letters", "The Grand Arch", "CLASSIC WEDDING", "A timeless beginning"], "14": ["Velvet Vows", "Velvet Royale", "VELVET ROYALE", "Sealed with love"], "07": ["Blue Reverie", "Maison Bleue", "MAISON BLEUE", "A day in blue"], "04": ["The Wedding Journal", "The Editorial", "THE WEDDING JOURNAL", "The special edition"], "03": ["Garden Verse", "Secret Garden", "THE SECRET GARDEN", "Love in bloom"], "13": ["Warisan Rasa", "Hulondalo Royale", "WARISAN RASA", "Kenangan dalam tradisi"], "11": ["Afterglow 35", "The Film Roll", "AFTERGLOW / 35", "Every frame matters"], "10": ["Midnight Promise", "Noir Privé", "NOIR PRIVÉ", "An evening to remember"]};
 const P = [
-  ['01','Editorial Warm','#F6F1E8','#302723','#B99A78','#302723','Cormorant Garamond','DM Sans','Wedding, akad, intimate wedding','Timeless'],
+  ['01','The Grand Arch','#F6F1E8','#302723','#B99A78','#302723','Cormorant Garamond','DM Sans','Wedding, akad, intimate wedding','Timeless'],
   ['02','Romantic Blush','#FBF3F1','#553D46','#C98591','#2E1F25','Cormorant Garamond','Manrope','Engagement, bridal shower','Timeless'],
-  ['03','Sage Botanical','#F3F3EB','#34463C','#91A58C','#1F2B24','DM Serif Display','DM Sans','Garden wedding, outdoor','Timeless'],
-  ['04','Modern Monochrome','#F7F7F4','#242424','#A7A7A1','#242424','Playfair Display','Manrope','Modern wedding, corporate, wisuda','Timeless'],
+  ['03','Secret Garden','#F3F3EB','#34463C','#91A58C','#1F2B24','DM Serif Display','DM Sans','Garden wedding, outdoor','Timeless'],
+  ['04','The Editorial','#F7F7F4','#242424','#A7A7A1','#242424','Playfair Display','Manrope','Modern wedding, corporate, wisuda','Timeless'],
   ['05','Terracotta Earth','#F5EDE3','#49352C','#B87355','#FFFFFF','DM Serif Display','Lato','Rustic wedding, acara keluarga','Hangat'],
   ['06','Lavender Romance','#F5F1F8','#443B50','#AA99C1','#2B2433','Cormorant Garamond','Manrope','Sweet seventeen, bridal shower','Timeless'],
-  ['07','Ocean Blue','#F1F5F7','#263B4A','#7899AC','#14222C','Playfair Display','Inter','Corporate, wisuda, gala','Timeless'],
+  ['07','Maison Bleue','#F1F5F7','#263B4A','#7899AC','#14222C','Playfair Display','Inter','Corporate, wisuda, gala','Timeless'],
   ['08','Butter Cream','#FFF8E8','#493D2D','#D9AD53','#33291C','Fraunces','Nunito Sans','Birthday, baby shower, family day','Hangat'],
   ['09','Playful Pop','#FFF5E9','#29283B','#E87561','#1C1B29','Fraunces','Nunito Sans','Reuni, birthday, graduation','Hangat'],
-  ['10','Noir Candlelight','#1A1715','#F3EDE2','#C9A66B','#1A1715','Cormorant Garamond','Plus Jakarta Sans','Evening wedding, gala dinner','Malam'],
-  ['11','Analog 35mm Amber','#161618','#EFECE6','#E07A38','#161618','Space Grotesk','IBM Plex Mono','After-party, gigs, disposable POV','Malam'],
+  ['10','Noir Privé','#1A1715','#F3EDE2','#C9A66B','#1A1715','Cormorant Garamond','Plus Jakarta Sans','Evening wedding, gala dinner','Malam'],
+  ['11','The Film Roll','#161618','#EFECE6','#E07A38','#161618','Space Grotesk','IBM Plex Mono','After-party, gigs, disposable POV','Malam'],
   ['12','Midnight Emerald','#14241E','#F2EFE9','#C5A86E','#14241E','Playfair Display','DM Sans','Garden reception malam, formal','Malam'],
-  ['13','Sogan Keraton','#F4ECE0','#3B281B','#8F5E38','#FFFFFF','Cormorant Garamond','Plus Jakarta Sans','Akad adat, siraman, midodareni','Nusantara'],
-  ['14','Royal Maroon Songket','#2D1117','#F7ECE6','#D4AE6A','#2D1117','Playfair Display','DM Sans','Adat Minang, Palembang, Batak, Melayu','Nusantara'],
+  ['13','Hulondalo Royale','#F4ECE0','#3B281B','#8F5E38','#FFFFFF','Cormorant Garamond','Plus Jakarta Sans','Akad adat, siraman, midodareni','Nusantara'],
+  ['14','Velvet Royale','#2D1117','#F7ECE6','#D4AE6A','#2D1117','Playfair Display','DM Sans','Adat Minang, Palembang, Batak, Melayu','Nusantara'],
   ['15','Indigo Tenun','#F5F6F8','#1B355B','#3B6291','#FFFFFF','DM Serif Display','Inter','Lamaran wastra, wisuda, gathering','Nusantara'],
   ['16','Eid Sanctuary','#F4F5EE','#1F3B2C','#7C602B','#FFFFFF','Lora','Plus Jakarta Sans','Lebaran, halal bihalal, pengajian','Nusantara'],
   ['17','Festive Holiday','#FAF5EE','#1E3A2F','#9E2A2B','#FFFFFF','Fraunces','DM Sans','Natal, dinner keluarga, tukar kado','Nusantara'],
@@ -91,10 +92,15 @@ function font(name) {
 }
 function theme() {
   const p = P.find(x => x[0] === S.palette) || P[0], a = $('app');
+  const sig = SIGNATURE[p[0]] || ['Kartaraya','Classic','THE CELEBRATION','A moment to remember'];
+  document.querySelectorAll('.signature-name').forEach(el=>el.textContent=sig[1]);
+  document.querySelector('.cover-title').textContent=sig[2];
+  document.querySelector('.coverline').textContent=sig[3];
+  document.querySelector('.intro-theme').textContent=sig[0]+' / '+sig[1];
   font(p[6]); font(p[7]);
   [['--bg', p[2]], ['--tx', p[3]], ['--ac', p[4]], ['--on', p[5]], ['--hf', `'${p[6]}', serif`], ['--bf', `'${p[7]}', sans-serif`]]
     .forEach(([k, v]) => a.style.setProperty(k, v));
-  a.style.setProperty('--portrait', `url(photos/${['01','14','07','04','03','13','11','10'].includes(p[0]) ? p[0] : '01'}.webp)`); document.body.dataset.palette=p[0]; a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
+  a.style.setProperty('--portrait', `url(photos/${['01','The Grand Arch','07','04','03','13','11','10'].includes(p[0]) ? p[0] : '01'}.webp)`); document.body.dataset.palette=p[0]; a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
 }
 function guestURL(){const u=new URL('index.html',location.href);u.searchParams.set('mode','guest');u.searchParams.set('theme',S.palette);u.searchParams.set('event',S.event);return u.href;}
 function drawQR() {

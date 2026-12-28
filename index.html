@@ -6,8 +6,9 @@
 <title>Digital Guestbook | kartaraya.id</title><link rel="icon" href="brand/05_Favicon_website/favicon.svg" type="image/svg+xml">
 <meta name="claude:search" content="Demo aplikasi tamu kartaraya.id, album foto dan buku ucapan berbasis QR. Pengunjung masuk sebagai tamu, mengambil foto dengan kuota dan filter, menulis ucapan, melihat galeri, dan mencoba panel tuan rumah. Tampilan seperti aplikasi dengan bentuk lengkung dan 18 palet warna.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Gilda+Display&display=swap">
-<link rel="stylesheet" href="style.css?v=4.1">
-<link rel="stylesheet" href="signature.css?v=4.1">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="signature.css?v=5">
+<link rel="stylesheet" href="collection.css?v=5">
 </head>
 <body>
 
@@ -15,7 +16,7 @@
 <div class="topbar"><a href="index.html"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></a><a href="catalog.html">Koleksi desain ↗</a></div><div class="shell">
 <aside class="intro">
   <p class="brand"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></p>
-  <h1>Jadi tamu selama satu menit</h1>
+  <p class="eyebrow">SIGNATURE COLLECTION 2027</p><h1>Kenangan yang hidup.</h1><p class="intro-theme"></p>
   <ol>
     <li>Masukkan namamu.</li>
     <li>Ambil foto dan tulis ucapan.</li>
@@ -29,8 +30,8 @@
 <main class="app" id="app">
   <!-- Selamat datang -->
   <form class="screen welcome" id="join">
-    <div class="arch" aria-hidden="true"><div class="ornament">✧</div><span class="initials">A &amp; B</span><span class="coverline">A MOMENT TO REMEMBER</span></div>
-    <div class="guest-brand"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></div><p class="eyebrow">THE CELEBRATION OF</p>
+    <div class="arch" aria-hidden="true"><div class="cover-title"></div><div class="ornament">✧</div><span class="initials">A &amp; B</span><span class="coverline">A MOMENT TO REMEMBER</span></div>
+    <div class="guest-brand"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></div><p class="eyebrow signature-name"></p>
     <h2 class="evName"></h2>
     <label for="nama">Namamu</label>
     <input id="nama" maxlength="30" autocomplete="name" placeholder="Contoh: Sinta">
@@ -56,7 +57,7 @@
 
   <!-- Galeri -->
   <section class="screen" id="gallery" hidden>
-    <h2>Galeri</h2>
+    <p class="eyebrow signature-name"></p><h2>Galeri kenangan</h2>
     <p class="small" id="stats"></p>
     <p class="note" id="revealNote" hidden></p>
     <div class="grid" id="grid"></div>
@@ -66,7 +67,7 @@
   <section class="screen" id="host" hidden>
     <h2>Tuan rumah</h2>
     <label for="evInput">Nama acara</label><input id="evInput" maxlength="40">
-    <label for="palette">Palet warna</label><select id="palette"></select>
+    <label for="palette">Koleksi desain / palet</label><select id="palette"></select>
     <label for="layout">Layout</label><select id="layout"></select>
     <label for="max">Kuota foto per tamu</label><select id="max"><option>3</option><option>5</option><option>10</option><option>15</option></select>
     <button type="button" class="line" id="reveal" aria-pressed="false">Aktifkan Mode Reveal</button>
@@ -76,7 +77,7 @@
     <label for="link">Tautan acara</label><input id="link" type="url" value="https://instagram.com/kartaraya.id">
     <div class="tent">
       <div class="qr-brand"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></div>
-      <h4 class="evName"></h4>
+      <p class="eyebrow signature-name"></p><h4 class="evName"></h4>
       <p>Abadikan Momen dari Sudut Pandangmu</p>
       <div class="qr" id="qr" role="img" aria-label="Kode QR tautan acara"></div>
       <p><b>Scan → Jepret → Kirim Ucapan</b></p>
@@ -97,6 +98,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="app.js?v=4.1"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
