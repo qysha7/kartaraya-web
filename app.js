@@ -1,6 +1,7 @@
 // kartaraya.id - demo aplikasi tamu. Data disimpan di browser pengunjung.
 const CATALOG = 'catalog.html'; // ganti setelah katalog online
-const KEY = 'kartaraya-v3-' + (new URLSearchParams(location.search).get('theme') || '01');
+const guestMode = new URLSearchParams(location.search).get('mode') === 'guest';
+const KEY = 'kartaraya-v4-' + (guestMode ? 'guest-' : 'demo-') + (new URLSearchParams(location.search).get('theme') || '01');
 
 // [no, nama, latar, teks, aksen, teks tombol, font judul, font isi, cocok untuk, kelompok]
 const P = [
@@ -47,7 +48,7 @@ function button(text, onClick) {
 
 /* ---------- Foto ---------- */
 function render(img, f) {
-  const k = Math.min(1, 900 / Math.max(img.width, img.height));
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
   const c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const x = c.getContext('2d');
@@ -63,13 +64,13 @@ function render(img, f) {
     }
     x.putImageData(d, 0, 0);
   }
-  return c.toDataURL('image/jpeg', .72);
+  return c.toDataURL('image/jpeg', .86);
 }
 function preview() {
   const d = $('drop'); d.textContent = '';
   const el = document.createElement(raw ? 'img' : 'p');
   if (raw) { el.src = render(raw, filter); el.alt = 'Pratinjau fotomu'; }
-  else el.textContent = 'Tekan tombol bulat untuk memotret';
+  else el.textContent = 'Buka kamera atau pilih foto dari galeri';
   d.append(el);
 }
 
@@ -108,8 +109,9 @@ function theme() {
   font(p[6]); font(p[7]);
   [['--bg', p[2]], ['--tx', p[3]], ['--ac', p[4]], ['--on', p[5]], ['--hf', `'${p[6]}', serif`], ['--bf', `'${p[7]}', sans-serif`]]
     .forEach(([k, v]) => a.style.setProperty(k, v));
-  a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
+  a.style.setProperty('--portrait', `url(photos/${['01','14','07','04','03','13','11','10'].includes(p[0]) ? p[0] : '01'}.webp)`); a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
 }
+function guestURL(){const u=new URL('index.html',location.href);u.searchParams.set('mode','guest');u.searchParams.set('theme',S.palette);u.searchParams.set('event',S.event);return u.href;}
 function drawQR() {
   if (!window.qrcode) { $('qr').textContent = 'QR gagal dimuat'; return; }
   try {
@@ -123,6 +125,10 @@ function drawQR() {
 
 /* ---------- Tampilan ---------- */
 function draw() {
+  if (guestMode && S.view === "host") S.view = "cam";
+  if (S.view !== "cam" || !S.name) stopCamera();
+  document.querySelector('[data-go="host"]').hidden = guestMode;
+  $("tabs").classList.toggle("guest-tabs", guestMode);
   theme();
   const inside = !!S.name;
   $('join').hidden = inside; $('tabs').hidden = !inside;
@@ -160,14 +166,30 @@ $('join').onsubmit = e => {
 };
 $('out').onclick = () => { S.name = ''; $('nama').value = ''; save(); draw(); };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { S.view = b.dataset.go; save(); draw(); });
-$('pick').onclick = () => $('file').click();
-$('file').onchange = () => {
-  const f = $('file').files[0]; if (!f) return;
+let stream = null, facing = 'environment', cameraRequest = 0;
+function stopCamera(){ cameraRequest++; if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; if($('drop').querySelector('video')) preview(); }
+async function openCamera(){
+ stopCamera(); const request = cameraRequest;
+ try { const next = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});
+ if(request!==cameraRequest || S.view!=='cam' || !S.name){next.getTracks().forEach(t=>t.stop());return;}
+ stream=next; const v=document.createElement('video'); v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream; $('drop').replaceChildren(v); raw=null; $('camMsg').textContent='Tekan shutter untuk memotret.';
+ } catch(e){if(request===cameraRequest) $('camMsg').textContent='Kamera tidak tersedia atau izin ditolak. Gunakan kamera bawaan HP atau upload galeri.';}
+}
+$('openCamera').onclick=openCamera;
+$('switchCamera').onclick=()=>{facing=facing==='environment'?'user':'environment';openCamera();};
+$('upload').onclick=()=>{stopCamera();$('file').click();};
+$('nativePick').onclick=()=>{stopCamera();$('nativeCamera').click();};
+$('pick').onclick=()=>{const v=$('drop').querySelector('video');if(!v){openCamera();return;}if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const img=new Image();img.onload=()=>{raw=img;preview();};img.src=c.toDataURL('image/jpeg',.92);stopCamera();};
+window.addEventListener('pagehide',stopCamera);
+
+function loadFile(input) {
+  const f = input.files[0]; if (!f) return;
   const u = URL.createObjectURL(f), img = new Image();
   img.onload = () => { raw = img; URL.revokeObjectURL(u); preview(); $('camMsg').textContent = ''; };
   img.onerror = () => { URL.revokeObjectURL(u); $('camMsg').textContent = 'Foto tidak bisa dibuka. Pilih JPG atau PNG.'; };
-  img.src = u; $('file').value = '';
-};
+  img.src = u; input.value = '';
+}
+$('file').onchange=()=>loadFile($('file')); $('nativeCamera').onchange=()=>loadFile($('nativeCamera'));
 $('cam').onsubmit = e => {
   e.preventDefault();
   if (mine() >= S.max) { $('camMsg').textContent = 'Kuota fotomu sudah habis.'; return; }
@@ -178,7 +200,7 @@ $('cam').onsubmit = e => {
 };
 FILTERS.forEach(k => {
   const b = button(k, () => {
-    filter = k; preview();
+    filter = k; if(!stream) preview();
     [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   b.setAttribute('aria-pressed', k === filter); $('filters').append(b);
@@ -187,8 +209,8 @@ QUICK.forEach(q => $('quick').append(button(q, () => { $('ucapan').value = q; })
 P.forEach(p => $('palette').add(new Option(p[0] + ' · ' + p[1], p[0])));
 Object.entries(LAYOUTS).forEach(([k, v]) => $('layout').add(new Option(v, k)));
 
-$('evInput').oninput = () => { S.event = $('evInput').value; save(); draw(); };
-$('palette').onchange = () => { S.palette = $('palette').value; save(); draw(); };
+$('evInput').oninput = () => { S.event = $('evInput').value; save(); draw(); $('link').value=guestURL(); drawQR(); };
+$('palette').onchange = () => { S.palette = $('palette').value; save(); draw(); $('link').value=guestURL(); drawQR(); };
 $('layout').onchange = () => { S.layout = $('layout').value; save(); draw(); };
 $('max').onchange = () => { S.max = +$('max').value; save(); draw(); };
 $('reveal').onclick = () => { S.reveal = !S.reveal; save(); draw(); };
@@ -211,14 +233,14 @@ $('zip').onclick = async () => {
 };
 // Pratinjau claude.ai memblokir unduhan
 if (window.claude) { $('dl').hidden = true; $('zip').hidden = true; }
-$('catalog').href = CATALOG; $('link').value = location.href.split('#')[0];
+$('catalog').href = CATALOG; $('link').value = guestURL();
 
 /* ---------- Mulai ---------- */
 function start(data) {
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   if (data && data.photos) Object.assign(S, data);
   if (!Array.isArray(S.photos)) S.photos = [];
-  preview(); draw(); drawQR();
+  if(guestMode){S.event=new URLSearchParams(location.search).get("event")?.slice(0,40)||S.event;} $("link").value=guestURL(); preview(); draw(); drawQR();
 }
 window.claude?.hot?.snapshot(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
