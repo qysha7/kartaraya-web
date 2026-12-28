@@ -25,7 +25,7 @@ const P = [
   ['18','Lunar Lacquer','#FBF5EC','#3D1712','#B23228','#FFFFFF','Playfair Display','DM Sans','Imlek, sangjit, ulang tahun orang tua','Nusantara']
 ];
 const LAYOUTS = { romantic: 'Romantic Soft', editorial: 'Editorial Warm', playful: 'Playful Bold', minimal: 'Clean Minimal', nusantara: 'Nusantara' };
-const FILTERS = ['Asli', 'Hangat', 'Analog', 'Hitam putih'];
+const FILTERS = ['Asli', 'Hangat', 'Analog', 'Hitam putih', 'Soft Glow'];
 const QUICK = ['Selamat berbahagia!', 'Semoga langgeng.', 'Senang bisa hadir!'];
 const SAMPLES = [
   { n: 'Contoh: Rani', t: 'Selamat menempuh hidup baru!' },
@@ -47,25 +47,10 @@ function button(text, onClick) {
 }
 
 /* ---------- Foto ---------- */
-function render(img, f) {
-  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  const x = c.getContext('2d');
-  x.drawImage(img, 0, 0, c.width, c.height);
-  if (f !== 'Asli') { // dihitung per piksel supaya jalan juga di iPhone
-    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-    for (let i = 0; i < p.length; i += 4) {
-      let r = p[i], g = p[i + 1], b = p[i + 2];
-      if (f === 'Hitam putih') r = g = b = .3 * r + .59 * g + .11 * b;
-      if (f === 'Hangat') { r = r * 1.08 + 8; g = g * 1.01; b = b * .86; }
-      if (f === 'Analog') { r = r * .88 + 28; g = g * .86 + 24; b = b * .8 + 24; }
-      p[i] = r; p[i + 1] = g; p[i + 2] = b;
-    }
-    x.putImageData(d, 0, 0);
-  }
-  return c.toDataURL('image/jpeg', .86);
-}
+const looks = {'Asli':'none','Hangat':'sepia(.24) saturate(1.18) brightness(1.04)','Analog':'sepia(.32) contrast(.86) saturate(.8)','Hitam putih':'grayscale(1)','Soft Glow':'brightness(1.1) contrast(.88) saturate(.9)'};
+let mirror = false;
+function liveLook(){const v=$('drop').querySelector('video'); if(v){v.style.filter=looks[filter];v.style.transform=mirror?'scaleX(-1)':'none';} $('mirror').setAttribute('aria-pressed',String(mirror));$('mirror').textContent='Mirror: '+(mirror?'ON':'OFF');}
+function render(img,f){const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,k=Math.min(1,1600/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.filter=looks[f]||'none';x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88);}
 function preview() {
   const d = $('drop'); d.textContent = '';
   const el = document.createElement(raw ? 'img' : 'p');
@@ -109,7 +94,7 @@ function theme() {
   font(p[6]); font(p[7]);
   [['--bg', p[2]], ['--tx', p[3]], ['--ac', p[4]], ['--on', p[5]], ['--hf', `'${p[6]}', serif`], ['--bf', `'${p[7]}', sans-serif`]]
     .forEach(([k, v]) => a.style.setProperty(k, v));
-  a.style.setProperty('--portrait', `url(photos/${['01','14','07','04','03','13','11','10'].includes(p[0]) ? p[0] : '01'}.webp)`); a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
+  a.style.setProperty('--portrait', `url(photos/${['01','14','07','04','03','13','11','10'].includes(p[0]) ? p[0] : '01'}.webp)`); document.body.dataset.palette=p[0]; a.dataset.layout = S.layout; a.dataset.palette = p[0]; document.querySelector('.initials').textContent = S.event.split('&').map(s => s.trim().charAt(0)).join(' & ');
 }
 function guestURL(){const u=new URL('index.html',location.href);u.searchParams.set('mode','guest');u.searchParams.set('theme',S.palette);u.searchParams.set('event',S.event);return u.href;}
 function drawQR() {
@@ -172,14 +157,14 @@ async function openCamera(){
  stopCamera(); const request = cameraRequest;
  try { const next = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});
  if(request!==cameraRequest || S.view!=='cam' || !S.name){next.getTracks().forEach(t=>t.stop());return;}
- stream=next; const v=document.createElement('video'); v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream; $('drop').replaceChildren(v); raw=null; $('camMsg').textContent='Tekan shutter untuk memotret.';
+ stream=next; const v=document.createElement('video'); v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream; $('drop').replaceChildren(v); raw=null; liveLook(); $('camMsg').textContent='Tekan shutter untuk memotret.';
  } catch(e){if(request===cameraRequest) $('camMsg').textContent='Kamera tidak tersedia atau izin ditolak. Gunakan kamera bawaan HP atau upload galeri.';}
 }
-$('openCamera').onclick=openCamera;
-$('switchCamera').onclick=()=>{facing=facing==='environment'?'user':'environment';openCamera();};
+$('openCamera').onclick=openCamera; $('mirror').onclick=()=>{mirror=!mirror;liveLook();}; $('retake').onclick=openCamera;
+$('switchCamera').onclick=()=>{facing=facing==='environment'?'user':'environment';mirror=facing==='user';liveLook();openCamera();};
 $('upload').onclick=()=>{stopCamera();$('file').click();};
 $('nativePick').onclick=()=>{stopCamera();$('nativeCamera').click();};
-$('pick').onclick=()=>{const v=$('drop').querySelector('video');if(!v){openCamera();return;}if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const img=new Image();img.onload=()=>{raw=img;preview();};img.src=c.toDataURL('image/jpeg',.92);stopCamera();};
+$('pick').onclick=()=>{const v=$('drop').querySelector('video');if(!v){openCamera();return;}if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;const ctx=c.getContext('2d');if(mirror){ctx.translate(c.width,0);ctx.scale(-1,1);}ctx.drawImage(v,0,0);const img=new Image();img.onload=()=>{raw=img;preview();};img.src=c.toDataURL('image/jpeg',.92);stopCamera();};
 window.addEventListener('pagehide',stopCamera);
 
 function loadFile(input) {
@@ -200,7 +185,7 @@ $('cam').onsubmit = e => {
 };
 FILTERS.forEach(k => {
   const b = button(k, () => {
-    filter = k; if(!stream) preview();
+    filter = k; if(stream) liveLook(); else preview();
     [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   b.setAttribute('aria-pressed', k === filter); $('filters').append(b);

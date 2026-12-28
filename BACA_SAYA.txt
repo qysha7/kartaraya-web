@@ -6,3 +6,5 @@ Logo horizontal untuk header, halaman tamu, kartu QR; logo bertumpuk untuk foote
 Tema acara tetap terpisah dari identitas brand. Data demo lokal, tidak sinkron antar perangkat. QR dan ekspor ZIP memerlukan CDN.
 
 V4: kamera live membutuhkan HTTPS atau localhost dan izin kamera. Jika browser Instagram menolak, buka Chrome/Safari atau gunakan upload. QR default memakai mode=guest dan tema/nama acara, tanpa parameter pelacakan. Mode guest hanya pembatasan UI demo, bukan keamanan server. Foto AI ilustrasi. Data lokal, tidak sinkron. Backup proyek sebelum mengganti file. Uji kamera, QR, dan layout pada perangkat asli. V4 dibuat dari ZIP V3.1, bukan working tree VS Code terbaru.
+
+V4.1: mirror kamera langsung, filter live CSS dan canvas, tekstur dan bingkai tema. Foto AI V4 dipertahankan. Uji browser HTTPS; dukungan canvas filter berbeda antar browser. Mode tamu bukan autentikasi.

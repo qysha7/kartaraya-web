@@ -6,7 +6,8 @@
 <title>Digital Guestbook | kartaraya.id</title><link rel="icon" href="brand/05_Favicon_website/favicon.svg" type="image/svg+xml">
 <meta name="claude:search" content="Demo aplikasi tamu kartaraya.id, album foto dan buku ucapan berbasis QR. Pengunjung masuk sebagai tamu, mengambil foto dengan kuota dan filter, menulis ucapan, melihat galeri, dan mencoba panel tuan rumah. Tampilan seperti aplikasi dengan bentuk lengkung dan 18 palet warna.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Gilda+Display&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=4.1">
+<link rel="stylesheet" href="signature.css?v=4.1">
 </head>
 <body>
 
@@ -42,7 +43,7 @@
   <form class="screen" id="cam" hidden>
     <header><div><p class="small" id="halo"></p><h2 class="evName"></h2></div><button type="button" class="link" id="out">Ganti nama</button></header>
     <div class="viewfinder" id="drop"></div><div class="camera-actions"><button type="button" class="line" id="openCamera">Buka kamera</button><button type="button" class="line" id="switchCamera">Ganti kamera</button><button type="button" class="line" id="upload">Upload galeri</button></div><input type="file" id="nativeCamera" accept="image/*" capture="environment" hidden><button type="button" class="link" id="nativePick">Kamera bawaan HP (alternatif)</button>
-    <div class="roll"><div id="quota" aria-hidden="true"></div><p id="sisa"></p></div>
+    <div class="camera-tools"><button type="button" class="line" id="mirror" aria-pressed="false">Mirror: OFF</button><button type="button" class="line" id="retake">Ambil ulang</button></div><p class="small camera-hint">Pilih filter sebelum memotret. Mirror berlaku pada kamera langsung.</p><div class="roll"><div id="quota" aria-hidden="true"></div><p id="sisa"></p></div>
     <div class="chips" id="filters" aria-label="Filter foto"></div>
     <input type="file" id="file" accept="image/*" hidden>
     <button type="button" class="shutter" id="pick" aria-label="Ambil foto"><span></span></button>
@@ -96,6 +97,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=4.1"></script>
 </body>
 </html>
