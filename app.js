@@ -1,23 +1,49 @@
-// kartaraya.id - demo. Semua data disimpan di browser pengunjung (localStorage).
-const $ = id => document.getElementById(id);
+// kartaraya.id - demo aplikasi tamu. Data disimpan di browser pengunjung.
+const CATALOG = 'https://claude.ai/artifact/KzSjE1zD7xnRSEc4MKLSrd'; // ganti setelah katalog online
 const KEY = 'kartaraya-demo';
-// Di dalam pratinjau claude.ai, unduhan diblokir, jadi tombol unduh disembunyikan.
-const PREVIEW = !!window.claude;
 
-const FILTERS = { Asli: 'none', Hangat: 'sepia(.35) saturate(1.2)', Analog: 'sepia(.2) contrast(.9) brightness(1.08)', 'Hitam putih': 'grayscale(1)' };
-const QUICK = ['Selamat berbahagia!', 'Semoga langgeng sampai tua.', 'Senang bisa hadir!'];
+// [no, nama, latar, teks, aksen, teks tombol, font judul, font isi, cocok untuk, kelompok]
+const P = [
+  ['01','Editorial Warm','#F6F1E8','#302723','#B99A78','#302723','Cormorant Garamond','DM Sans','Wedding, akad, intimate wedding','Timeless'],
+  ['02','Romantic Blush','#FBF3F1','#553D46','#C98591','#2E1F25','Cormorant Garamond','Manrope','Engagement, bridal shower','Timeless'],
+  ['03','Sage Botanical','#F3F3EB','#34463C','#91A58C','#1F2B24','DM Serif Display','DM Sans','Garden wedding, outdoor','Timeless'],
+  ['04','Modern Monochrome','#F7F7F4','#242424','#A7A7A1','#242424','Playfair Display','Manrope','Modern wedding, corporate, wisuda','Timeless'],
+  ['05','Terracotta Earth','#F5EDE3','#49352C','#B87355','#FFFFFF','DM Serif Display','Lato','Rustic wedding, acara keluarga','Hangat'],
+  ['06','Lavender Romance','#F5F1F8','#443B50','#AA99C1','#2B2433','Cormorant Garamond','Manrope','Sweet seventeen, bridal shower','Timeless'],
+  ['07','Ocean Blue','#F1F5F7','#263B4A','#7899AC','#14222C','Playfair Display','Inter','Corporate, wisuda, gala','Timeless'],
+  ['08','Butter Cream','#FFF8E8','#493D2D','#D9AD53','#33291C','Fraunces','Nunito Sans','Birthday, baby shower, family day','Hangat'],
+  ['09','Playful Pop','#FFF5E9','#29283B','#E87561','#1C1B29','Fraunces','Nunito Sans','Reuni, birthday, graduation','Hangat'],
+  ['10','Noir Candlelight','#1A1715','#F3EDE2','#C9A66B','#1A1715','Cormorant Garamond','Plus Jakarta Sans','Evening wedding, gala dinner','Malam'],
+  ['11','Analog 35mm Amber','#161618','#EFECE6','#E07A38','#161618','Space Grotesk','IBM Plex Mono','After-party, gigs, disposable POV','Malam'],
+  ['12','Midnight Emerald','#14241E','#F2EFE9','#C5A86E','#14241E','Playfair Display','DM Sans','Garden reception malam, formal','Malam'],
+  ['13','Sogan Keraton','#F4ECE0','#3B281B','#8F5E38','#FFFFFF','Cormorant Garamond','Plus Jakarta Sans','Akad adat, siraman, midodareni','Nusantara'],
+  ['14','Royal Maroon Songket','#2D1117','#F7ECE6','#D4AE6A','#2D1117','Playfair Display','DM Sans','Adat Minang, Palembang, Batak, Melayu','Nusantara'],
+  ['15','Indigo Tenun','#F5F6F8','#1B355B','#3B6291','#FFFFFF','DM Serif Display','Inter','Lamaran wastra, wisuda, gathering','Nusantara'],
+  ['16','Eid Sanctuary','#F4F5EE','#1F3B2C','#7C602B','#FFFFFF','Lora','Plus Jakarta Sans','Lebaran, halal bihalal, pengajian','Nusantara'],
+  ['17','Festive Holiday','#FAF5EE','#1E3A2F','#9E2A2B','#FFFFFF','Fraunces','DM Sans','Natal, dinner keluarga, tukar kado','Nusantara'],
+  ['18','Lunar Lacquer','#FBF5EC','#3D1712','#B23228','#FFFFFF','Playfair Display','DM Sans','Imlek, sangjit, ulang tahun orang tua','Nusantara']
+];
+const LAYOUTS = { romantic: 'Romantic Soft', editorial: 'Editorial Warm', playful: 'Playful Bold', minimal: 'Clean Minimal', nusantara: 'Nusantara' };
+const FILTERS = ['Asli', 'Hangat', 'Analog', 'Hitam putih'];
+const QUICK = ['Selamat berbahagia!', 'Semoga langgeng.', 'Senang bisa hadir!'];
 const SAMPLES = [
   { n: 'Contoh: Rani', t: 'Selamat menempuh hidup baru!' },
   { n: 'Contoh: Dito', t: 'Bahagia selalu, kalian berdua.' }
 ];
-const fresh = () => ({ name: '', photos: [], reveal: false, event: 'Pernikahan Ayu & Bima', skin: 'warm', max: 5 });
-let S = fresh();
-let raw = null;          // foto yang sedang dipilih
-let filter = 'Asli';
-let hostMode = false;
 
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { $('camMsg').textContent = 'Penyimpanan browser penuh. Foto hanya tampil sampai halaman ditutup.'; } };
+const $ = id => document.getElementById(id);
+const fresh = () => ({ name: '', photos: [], reveal: false, event: 'Ayu & Bima', palette: '01', layout: 'romantic', max: 5, view: 'cam' });
+let S = fresh(), raw = null, filter = 'Asli', qrSvg = '';
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { $('camMsg').textContent = 'Penyimpanan penuh. Foto baru hilang jika halaman ditutup.'; }
+}
 const mine = () => S.photos.filter(p => p.n === S.name).length;
+function button(text, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = text; b.onclick = onClick; return b;
+}
 
 /* ---------- Foto ---------- */
 function render(img, f) {
@@ -26,13 +52,11 @@ function render(img, f) {
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const x = c.getContext('2d');
   x.drawImage(img, 0, 0, c.width, c.height);
-  // Filter dihitung per piksel supaya jalan juga di Safari/iPhone.
-  if (f !== 'Asli') {
+  if (f !== 'Asli') { // dihitung per piksel supaya jalan juga di iPhone
     const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
     for (let i = 0; i < p.length; i += 4) {
       let r = p[i], g = p[i + 1], b = p[i + 2];
-      const y = .3 * r + .59 * g + .11 * b;
-      if (f === 'Hitam putih') r = g = b = y;
+      if (f === 'Hitam putih') r = g = b = .3 * r + .59 * g + .11 * b;
       if (f === 'Hangat') { r = r * 1.08 + 8; g = g * 1.01; b = b * .86; }
       if (f === 'Analog') { r = r * .88 + 28; g = g * .86 + 24; b = b * .8 + 24; }
       p[i] = r; p[i + 1] = g; p[i + 2] = b;
@@ -44,91 +68,24 @@ function render(img, f) {
 function preview() {
   const d = $('drop'); d.textContent = '';
   const el = document.createElement(raw ? 'img' : 'p');
-  if (raw) { el.src = render(raw, filter); el.alt = 'Pratinjau fotomu'; } else el.textContent = 'Belum ada foto';
+  if (raw) { el.src = render(raw, filter); el.alt = 'Pratinjau fotomu'; }
+  else el.textContent = 'Tekan tombol bulat untuk memotret';
   d.append(el);
 }
 
 /* ---------- Galeri ---------- */
-function button(text, onClick) {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = onClick; return b;
-}
-function card(p, i) {
-  const f = document.createElement('figure'); f.className = 'card' + (p.off ? ' hiddenByHost' : '');
+function card(p, i, moderate) {
+  const f = document.createElement('figure');
+  f.className = 'card' + (p.off ? ' off' : '');
   const m = document.createElement(p.src ? 'img' : 'div');
   if (p.src) { m.src = p.src; m.alt = 'Foto dari ' + p.n; } else m.className = 'ph';
   const c = document.createElement('figcaption'), b = document.createElement('b');
   b.textContent = p.n;
-  c.append(b, document.createElement('br'), S.reveal && !hostMode ? 'Terbuka besok pagi' : p.t);
-  if (hostMode && i !== undefined) {
-    c.append(document.createElement('br'),
-      button(p.off ? 'Tampilkan' : 'Sembunyikan', () => { p.off = !p.off; save(); draw(); }), ' ',
-      button('Hapus', () => { S.photos.splice(i, 1); save(); draw(); }));
-  }
+  c.append(b, document.createElement('br'), S.reveal && !moderate ? 'Terbuka besok pagi' : p.t);
+  if (moderate) c.append(document.createElement('br'),
+    button(p.off ? 'Tampilkan' : 'Sembunyikan', () => { p.off = !p.off; save(); draw(); }),
+    button('Hapus', () => { S.photos.splice(i, 1); save(); draw(); }));
   f.append(m, c); return f;
-}
-
-/* ---------- Kartu QR ---------- */
-let qrSvg = '';
-function drawQR() {
-  const box = $('qr');
-  if (!window.qrcode) { box.textContent = 'QR gagal dimuat'; return; }
-  try {
-    const q = qrcode(0, 'M');
-    q.addData(unescape(encodeURIComponent($('link').value.trim() || 'https://instagram.com/kartaraya.id')));
-    q.make();
-    qrSvg = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
-    box.innerHTML = qrSvg; $('qrMsg').textContent = '';
-  } catch (e) { $('qrMsg').textContent = 'Tautan terlalu panjang. Pakai tautan yang lebih pendek.'; }
-}
-
-/* ---------- Penghitung paket (harga perkiraan) ---------- */
-const rp = n => 'Rp' + n.toLocaleString('id-ID');
-function calc() {
-  const guests = +$('guests').value || 0, cards = Math.max(0, +$('cards').value || 0);
-  const reveal = $('cReveal').checked, voice = $('cVoice').checked, book = $('cBook').checked;
-  let name = 'Mini', price = 199000, rows = [];
-  if (guests > 200) { name = 'Custom'; price = 1000000; }
-  else if (guests > 30 || reveal) { name = 'Signature'; price = 499000; }
-  if (voice && name !== 'Custom') rows.push(['Voice note', 100000]);
-  if (book) rows.push(['e-Book ucapan', 150000]);
-  if (cards) rows.push([cards + ' kartu QR', cards * 15000]);
-  const total = rows.reduce((a, r) => a + r[1], price);
-  $('result').innerHTML = '<p>Rekomendasi</p><h2>' + name + '</h2>' +
-    '<p>' + (name === 'Custom' ? 'Mulai ' : '') + rp(price) + '</p>' +
-    rows.map(r => '<p>+ ' + r[0] + ': ' + rp(r[1]) + '</p>').join('') +
-    '<h3 style="margin-top:18px">Perkiraan ' + (name === 'Custom' ? 'mulai ' : '') + rp(total) + '</h3>' +
-    '<p style="margin-top:8px;font-size:15px">Belum termasuk ongkir. Konfirmasi lewat DM @kartaraya.id.</p>';
-}
-
-/* ---------- Tampilan ---------- */
-function draw() {
-  $('join').hidden = !!S.name; $('cam').hidden = !S.name;
-  $('halo').textContent = 'Halo, ' + S.name;
-  document.querySelectorAll('.evName').forEach(e => e.textContent = S.event);
-  document.querySelectorAll('[data-skin]').forEach(e => e.dataset.skin = S.skin);
-  $('skin').value = S.skin; $('max').value = S.max;
-  if (document.activeElement !== $('evInput')) $('evInput').value = S.event;
-
-  const left = Math.max(0, S.max - mine());
-  $('quota').innerHTML = '';
-  for (let i = 0; i < S.max; i++) { const e = document.createElement('i'); if (i >= left) e.className = 'used'; $('quota').append(e); }
-  $('sisa').textContent = 'Sisa jepretan: ' + left + ' dari ' + S.max;
-  $('pick').disabled = left < 1;
-
-  $('host').hidden = !hostMode;
-  $('tabHost').setAttribute('aria-pressed', hostMode); $('tabGuest').setAttribute('aria-pressed', !hostMode);
-  const g = $('grid'); g.textContent = ''; g.classList.toggle('locked', S.reveal && !hostMode);
-  S.photos.map((p, i) => [p, i]).reverse().filter(([p]) => hostMode || !p.off).forEach(([p, i]) => g.append(card(p, i)));
-  SAMPLES.forEach(p => g.append(card(p)));
-
-  const shown = S.photos.filter(p => !p.off);
-  $('sFoto').textContent = shown.length;
-  $('sTamu').textContent = new Set(shown.map(p => p.n)).size;
-  $('sUcap').textContent = shown.filter(p => p.t !== 'Tanpa ucapan').length;
-
-  $('reveal').textContent = S.reveal ? 'Buka foto sekarang' : 'Aktifkan Mode Reveal';
-  $('reveal').setAttribute('aria-pressed', S.reveal);
-  countdown();
 }
 function countdown() {
   const n = $('revealNote'); n.hidden = !S.reveal; if (!S.reveal) return;
@@ -138,31 +95,88 @@ function countdown() {
 }
 setInterval(countdown, 30000);
 
+/* ---------- Tema dan QR ---------- */
+const loaded = new Set();
+function font(name) {
+  if (loaded.has(name)) return; loaded.add(name);
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + name.replace(/ /g, '+') + '&display=swap';
+  document.head.append(l);
+}
+function theme() {
+  const p = P.find(x => x[0] === S.palette) || P[0], a = $('app');
+  font(p[6]); font(p[7]);
+  [['--bg', p[2]], ['--tx', p[3]], ['--ac', p[4]], ['--on', p[5]], ['--hf', `'${p[6]}', serif`], ['--bf', `'${p[7]}', sans-serif`]]
+    .forEach(([k, v]) => a.style.setProperty(k, v));
+  a.dataset.layout = S.layout;
+}
+function drawQR() {
+  if (!window.qrcode) { $('qr').textContent = 'QR gagal dimuat'; return; }
+  try {
+    const q = qrcode(0, 'M');
+    q.addData(unescape(encodeURIComponent($('link').value.trim() || 'https://instagram.com/kartaraya.id')));
+    q.make();
+    qrSvg = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    $('qr').innerHTML = qrSvg; $('hostMsg').textContent = '';
+  } catch (e) { $('hostMsg').textContent = 'Tautan terlalu panjang.'; }
+}
+
+/* ---------- Tampilan ---------- */
+function draw() {
+  theme();
+  const inside = !!S.name;
+  $('join').hidden = inside; $('tabs').hidden = !inside;
+  ['cam', 'gallery', 'host'].forEach(v => $(v).hidden = !inside || S.view !== v);
+  document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === S.view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('.evName').forEach(e => e.textContent = S.event);
+  $('halo').textContent = 'Halo, ' + S.name;
+  if (document.activeElement !== $('evInput')) $('evInput').value = S.event;
+  $('palette').value = S.palette; $('layout').value = S.layout; $('max').value = S.max;
+
+  const left = Math.max(0, S.max - mine());
+  $('quota').textContent = '';
+  for (let i = 0; i < S.max; i++) { const e = document.createElement('i'); if (i >= left) e.className = 'used'; $('quota').append(e); }
+  $('sisa').textContent = 'Sisa ' + left + ' dari ' + S.max;
+  $('pick').disabled = left < 1;
+
+  const all = S.photos.map((p, i) => [p, i]).reverse();
+  const shown = S.photos.filter(p => !p.off);
+  $('grid').classList.toggle('locked', S.reveal);
+  $('grid').replaceChildren(...all.filter(([p]) => !p.off).map(([p]) => card(p)), ...SAMPLES.map(p => card(p)));
+  $('stats').textContent = shown.length + ' foto di perangkat ini, ditambah ' + SAMPLES.length + ' contoh';
+  $('modGrid').replaceChildren(...all.map(([p, i]) => card(p, i, true)));
+  if (!all.length) $('modGrid').textContent = 'Belum ada foto.';
+  $('reveal').textContent = S.reveal ? 'Buka foto sekarang' : 'Aktifkan Mode Reveal';
+  $('reveal').setAttribute('aria-pressed', S.reveal);
+  countdown();
+}
+
 /* ---------- Interaksi ---------- */
 $('join').onsubmit = e => {
   e.preventDefault();
   const n = $('nama').value.trim();
   if (!n) { $('joinMsg').textContent = 'Isi namamu dulu.'; return; }
-  S.name = n; save(); draw();
+  S.name = n; S.view = 'cam'; save(); draw();
 };
 $('out').onclick = () => { S.name = ''; $('nama').value = ''; save(); draw(); };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { S.view = b.dataset.go; save(); draw(); });
 $('pick').onclick = () => $('file').click();
 $('file').onchange = () => {
   const f = $('file').files[0]; if (!f) return;
   const u = URL.createObjectURL(f), img = new Image();
   img.onload = () => { raw = img; URL.revokeObjectURL(u); preview(); $('camMsg').textContent = ''; };
-  img.onerror = () => { URL.revokeObjectURL(u); $('camMsg').textContent = 'Foto tidak bisa dibuka. Pilih file JPG atau PNG.'; };
+  img.onerror = () => { URL.revokeObjectURL(u); $('camMsg').textContent = 'Foto tidak bisa dibuka. Pilih JPG atau PNG.'; };
   img.src = u; $('file').value = '';
 };
 $('cam').onsubmit = e => {
   e.preventDefault();
   if (mine() >= S.max) { $('camMsg').textContent = 'Kuota fotomu sudah habis.'; return; }
-  if (!raw) { $('camMsg').textContent = 'Pilih foto dulu.'; return; }
+  if (!raw) { $('camMsg').textContent = 'Ambil foto dulu.'; return; }
   S.photos.push({ n: S.name, t: $('ucapan').value.trim() || 'Tanpa ucapan', src: render(raw, filter) });
-  raw = null; $('ucapan').value = ''; $('camMsg').textContent = 'Terkirim. Lihat di galeri.';
+  raw = null; $('ucapan').value = ''; $('camMsg').textContent = 'Terkirim. Lihat di Galeri.';
   preview(); save(); draw();
 };
-Object.keys(FILTERS).forEach(k => {
+FILTERS.forEach(k => {
   const b = button(k, () => {
     filter = k; preview();
     [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -170,15 +184,23 @@ Object.keys(FILTERS).forEach(k => {
   b.setAttribute('aria-pressed', k === filter); $('filters').append(b);
 });
 QUICK.forEach(q => $('quick').append(button(q, () => { $('ucapan').value = q; })));
+P.forEach(p => $('palette').add(new Option(p[0] + ' · ' + p[1], p[0])));
+Object.entries(LAYOUTS).forEach(([k, v]) => $('layout').add(new Option(v, k)));
 
-$('tabGuest').onclick = () => { hostMode = false; draw(); };
-$('tabHost').onclick = () => { hostMode = true; draw(); };
 $('evInput').oninput = () => { S.event = $('evInput').value; save(); draw(); };
-$('skin').onchange = () => { S.skin = $('skin').value; save(); draw(); };
+$('palette').onchange = () => { S.palette = $('palette').value; save(); draw(); };
+$('layout').onchange = () => { S.layout = $('layout').value; save(); draw(); };
 $('max').onchange = () => { S.max = +$('max').value; save(); draw(); };
 $('reveal').onclick = () => { S.reveal = !S.reveal; save(); draw(); };
 $('reset').onclick = () => { S = fresh(); raw = null; $('nama').value = ''; $('ucapan').value = ''; preview(); save(); draw(); };
+$('link').oninput = drawQR;
 
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('dl').onclick = () => download(new Blob([qrSvg], { type: 'image/svg+xml' }), 'qr-acara.svg');
 $('zip').onclick = async () => {
   const list = S.photos.filter(p => !p.off);
   if (!list.length || !window.JSZip) { $('hostMsg').textContent = list.length ? 'Pembuat ZIP gagal dimuat.' : 'Belum ada foto untuk diunduh.'; return; }
@@ -187,24 +209,16 @@ $('zip').onclick = async () => {
   z.file('ucapan.txt', list.map((p, i) => (i + 1) + '. ' + p.n + ': ' + p.t).join('\n'));
   download(await z.generateAsync({ type: 'blob' }), 'album-kartaraya.zip');
 };
-$('dl').onclick = () => download(new Blob([qrSvg], { type: 'image/svg+xml' }), 'qr-acara.svg');
-function download(blob, name) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-if (PREVIEW) {
-  $('zip').hidden = true; $('dl').hidden = true;
-}
-
-$('link').oninput = drawQR;
-['guests', 'cards', 'cReveal', 'cVoice', 'cBook'].forEach(id => $(id).oninput = calc);
+// Pratinjau claude.ai memblokir unduhan
+if (window.claude) { $('dl').hidden = true; $('zip').hidden = true; }
+$('catalog').href = CATALOG;
 
 /* ---------- Mulai ---------- */
 function start(data) {
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   if (data && data.photos) Object.assign(S, data);
   if (!Array.isArray(S.photos)) S.photos = [];
-  preview(); draw(); drawQR(); calc();
+  preview(); draw(); drawQR();
 }
 window.claude?.hot?.snapshot(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

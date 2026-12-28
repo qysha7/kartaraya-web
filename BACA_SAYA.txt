@@ -1,22 +1,14 @@
-WEB DEMO KARTARAYA.ID
+DEMO KARTARAYA.ID (versi 2)
 
-Isi folder
-  index.html  struktur halaman
-  style.css   warna, huruf, tata letak, 5 tema
-  app.js      fitur (kuota, filter, galeri, moderasi, QR, ZIP, penghitung paket)
+Cara mengganti di VS Code
+  1. Ekstrak ZIP ini.
+  2. Salin index.html, style.css, app.js ke folder proyek lama, lalu pilih "Replace".
+  3. Buka index.html (atau Go Live) dan muat ulang dengan Ctrl+Shift+R / Cmd+Shift+R.
 
-Cara mencoba
-  Buka index.html di browser. Butuh internet untuk huruf, QR, dan ZIP.
+Yang bisa diubah di app.js
+  CATALOG   alamat katalog
+  QUICK     ucapan cepat
+  SAMPLES   contoh galeri
+  P         18 palet warna
 
-Cara online
-  Unggah seluruh folder ke hosting statis (Netlify, Vercel, atau Cloudflare Pages),
-  lalu sambungkan domain kartaraya.id.
-
-Yang diubah paling sering
-  Harga: index.html (bagian paket) DAN app.js (fungsi calc).
-  Warna: bagian :root di style.css.
-  Ucapan cepat dan contoh galeri: QUICK dan SAMPLES di app.js.
-
-Batasan
-  Ini demo. Data hanya tersimpan di perangkat pengunjung. Untuk acara sungguhan
-  perlu server: penyimpanan foto, database, login tuan rumah, dan jadwal Reveal.
+Ini demo: data hanya tersimpan di perangkat pengunjung. Belum ada server.
