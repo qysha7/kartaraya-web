@@ -42,11 +42,13 @@
     <!-- 2. Kamera -->
     <section class="screen" id="s-camera" hidden>
       <header class="head"><button type="button" class="back" data-go="welcome" aria-label="Kembali">‹</button><b class="couple"></b><span class="left" id="left"></span></header>
-      <div class="viewfinder" id="finder"><div class="hint"><p>Nyalakan kamera atau pilih foto dari galeri HP.</p><button type="button" class="btn" id="start">Buka kamera</button></div><video id="video" autoplay playsinline muted hidden></video><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="count" id="count" hidden></span></div>
+      <div class="finder-wrap"><div class="viewfinder" id="finder"><div class="hint"><p>Nyalakan kamera atau pilih foto dari galeri HP.</p><button type="button" class="btn" id="start">Buka kamera</button></div><video id="video" autoplay playsinline muted hidden></video><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="count" id="count" hidden></span></div></div>
+      <div class="ratios" id="ratios" role="group" aria-label="Ukuran foto"></div>
       <div class="tools">
         <button type="button" id="mirror" aria-pressed="false"><b>⇋</b><span>Mirror OFF</span></button>
+        <button type="button" id="flash" aria-pressed="false"><b>⚡</b><span>Flash OFF</span></button>
         <button type="button" id="timer"><b>◷</b><span>Timer OFF</span></button>
-        <button type="button" id="switch"><b>⟲</b><span>Ganti kamera</span></button>
+        <button type="button" id="switch"><b>⟲</b><span>Balik</span></button>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter foto"></div>
       <div class="shoot">
@@ -57,6 +59,7 @@
       <input type="file" id="file" accept="image/*" hidden>
       <input type="file" id="nativeFile" accept="image/*" capture="user" hidden>
       <p class="msg" id="camMsg" role="status"></p>
+      <div id="flashLight" hidden></div>
     </section>
 
     <!-- 3. Pratinjau -->

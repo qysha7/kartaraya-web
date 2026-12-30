@@ -156,3 +156,24 @@ body.guest .phone{height:100vh;height:100dvh;min-height:0;border:0;border-radius
 @media(min-width:769px) and (max-height:700px){
   .cover{height:195px}
 }
+
+/* Ukuran kamera bervariasi: jendela bidik menyesuaikan ruang yang ada */
+.finder-wrap{flex:1 1 0!important;min-height:150px;display:grid;place-items:center;container-type:size}
+#s-camera .finder-wrap .viewfinder{flex:none;min-height:0;margin:0;width:min(100cqw,100cqh * var(--r,.75));height:min(100cqh,100cqw / var(--r,.75))}
+#s-camera .finder-wrap .viewfinder.full{width:100cqw;height:100cqh}
+#s-camera .hint{padding:10px;gap:8px;font-size:13px}
+.ratios{display:flex;justify-content:center;gap:6px}
+.ratios button{border:1px solid var(--ac);background:none;border-radius:99px;min-width:48px;min-height:32px;padding:2px 9px;font-size:12px}
+.ratios [aria-pressed=true]{background:var(--ac);color:var(--on)}
+.print img{width:auto;max-width:100%;margin:0 auto}
+.item img{aspect-ratio:auto;height:auto}
+
+/* Flash layar dan baris tombol */
+#flashLight{position:fixed;inset:0;z-index:50;background:#FFF8EC}
+.tools button{min-width:0;flex:1}
+@media(min-width:769px) and (max-height:780px){
+  .phone{min-height:600px}
+  #s-camera{gap:6px}
+  #s-camera .filters i{width:34px;height:34px}
+  .ratios button{min-height:28px}
+}

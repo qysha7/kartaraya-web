@@ -18,6 +18,9 @@ if (isGuest) {
   S.reveal = params.get('reveal') === '1';
 }
 
+// Ukuran kamera: lebar / tinggi. 0 = mengisi layar. Tambah atau hapus di sini.
+const RATIOS = { '3:4': 3 / 4, '1:1': 1, '9:16': 9 / 16, '4:3': 4 / 3, 'Penuh': 0 };
+let ratio = '3:4', flash = false, firing = false;
 let view = 'welcome', source = null, shot = '', filter = 'Asli', show = 'all';
 let stream = null, facing = 'user', mirror = true, timer = 0, counting = null, request = 0;
 
@@ -68,7 +71,7 @@ function makeShot() {
 
 /* ---------- Kamera ---------- */
 function stopCamera() {
-  request++; clearInterval(counting); counting = null; $('count').hidden = true;
+  request++; clearInterval(counting); counting = null; $('count').hidden = true; firing = false; $('flashLight').hidden = true;
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; $('video').hidden = true; $('video').srcObject = null; document.querySelector('.hint').hidden = false;
 }
@@ -89,22 +92,56 @@ function liveLook() {
   $('mirror').setAttribute('aria-pressed', mirror);
   $('mirror').querySelector('span').textContent = 'Mirror ' + (mirror ? 'ON' : 'OFF');
 }
+// Potong tengah sesuai ukuran yang dipilih
+function crop(w, h, r) {
+  const cw = r && w / h > r ? Math.round(h * r) : w, ch = r && w / h < r ? Math.round(w / r) : h;
+  return [Math.round((w - cw) / 2), Math.round((h - ch) / 2), cw, ch];
+}
+function drawRatios() {
+  $('finder').classList.toggle('full', !RATIOS[ratio]);
+  $('finder').style.setProperty('--r', RATIOS[ratio] || 1);
+  $('ratios').replaceChildren(...Object.keys(RATIOS).map(name => {
+    const b = el('button', { type: 'button', textContent: name, onclick: () => { ratio = name; drawRatios(); } });
+    b.setAttribute('aria-pressed', name === ratio); return b;
+  }));
+}
 function capture() {
   const v = $('video'); if (!v.videoWidth) return;
-  const c = el('canvas', { width: v.videoWidth, height: v.videoHeight }), x = c.getContext('2d');
+  const box = $('finder');
+  const [sx, sy, sw, sh] = crop(v.videoWidth, v.videoHeight, RATIOS[ratio] || box.clientWidth / box.clientHeight);
+  const c = el('canvas', { width: sw, height: sh }), x = c.getContext('2d');
   if (mirror) { x.translate(c.width, 0); x.scale(-1, 1); }
-  x.drawImage(v, 0, 0);
+  x.drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);
   source = c; go('preview');
 }
+// Flash: lampu kamera kalau HP mendukung, selain itu layar menyala putih
+async function shoot() {
+  if (!flash) { capture(); return; }
+  const mine = request, track = stream.getVideoTracks()[0];
+  firing = true;
+  let torch = false;
+  try {
+    if (track.getCapabilities && track.getCapabilities().torch) { await track.applyConstraints({ advanced: [{ torch: true }] }); torch = true; }
+  } catch (e) {}
+  if (!torch) $('flashLight').hidden = false;
+  await new Promise(r => setTimeout(r, 500));
+  if (mine !== request) return; // tamu sudah pindah layar
+  capture();
+}
+$('flash').onclick = () => {
+  flash = !flash;
+  $('flash').setAttribute('aria-pressed', flash);
+  $('flash').querySelector('span').textContent = 'Flash ' + (flash ? 'ON' : 'OFF');
+};
 $('shutter').onclick = () => {
   if (used() >= S.quota) { $('camMsg').textContent = 'Kuota foto Anda sudah habis. Ucapan tetap bisa dikirim.'; return; }
   if (!stream) { startCamera(); return; }
-  if (counting) return;
-  if (!timer) { capture(); return; }
+  if (counting || firing) return;
+  if (!timer) { shoot(); return; }
   let n = timer; $('count').hidden = false; $('count').textContent = n;
   counting = setInterval(() => {
     n--; $('count').textContent = n;
-    if (!n) { clearInterval(counting); counting = null; $('count').hidden = true; capture(); }
+    if (!n) { clearInterval(counting); counting = null; $('count').hidden = true; shoot(); }
   }, 1000);
 };
 $('start').onclick = startCamera;
@@ -117,7 +154,12 @@ function loadFile(e) {
   const input = e.target, f = input.files[0]; if (!f) return;
   if (used() >= S.quota) { $('camMsg').textContent = 'Kuota foto Anda sudah habis.'; input.value = ''; return; }
   const u = URL.createObjectURL(f), img = new Image();
-  img.onload = () => { source = img; URL.revokeObjectURL(u); go('preview'); };
+  img.onload = () => {
+    const [sx, sy, sw, sh] = crop(img.width, img.height, RATIOS[ratio]);
+    source = el('canvas', { width: sw, height: sh });
+    source.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+    URL.revokeObjectURL(u); go('preview');
+  };
   img.onerror = () => { URL.revokeObjectURL(u); $('camMsg').textContent = 'Foto tidak bisa dibuka. Pilih JPG atau PNG.'; };
   img.src = u; input.value = '';
 }
@@ -288,4 +330,4 @@ Object.entries(THEMES).forEach(([key, t]) => {
 });
 if (isGuest) document.body.classList.add('guest');
 $('nama').value = S.name || '';
-liveLook(); go('welcome');
+drawRatios(); liveLook(); go('welcome');
