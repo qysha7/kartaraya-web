@@ -82,6 +82,7 @@ async function startCamera() {
     if (mine !== request || view !== 'camera') { s.getTracks().forEach(t => t.stop()); return; }
     stream = s; $('video').srcObject = s; $('video').hidden = false; document.querySelector('.hint').hidden = true;
     liveLook(); $('camMsg').textContent = '';
+    if (flash) flashInfo();
   } catch (e) {
     if (mine === request) $('camMsg').textContent = 'Kamera tidak bisa dibuka. Pakai tombol Upload atau Kamera HP.';
   }
@@ -115,16 +116,35 @@ function capture() {
   source = c; go('preview');
 }
 // Flash: lampu kamera kalau HP mendukung, selain itu layar menyala putih
+const videoTrack = () => stream && stream.getVideoTracks()[0];
+const hasTorch = () => { const t = videoTrack(); return !!(t && t.getCapabilities && t.getCapabilities().torch); };
+async function torch(on) {
+  if (!hasTorch()) return false;
+  try { await videoTrack().applyConstraints({ advanced: [{ torch: on }] }); return true; }
+  catch (e) { return false; }
+}
+// Beri tahu jenis flash yang dipakai; lampu berkedip sekali kalau tersambung
+async function flashInfo() {
+  if (!stream) { $('camMsg').textContent = 'Buka kamera untuk menyambungkan flash.'; return; }
+  const mine = request;
+  if (await torch(true)) {
+    $('camMsg').textContent = 'Lampu HP tersambung, menyala saat memotret.';
+    await new Promise(r => setTimeout(r, 350));
+    if (mine === request && !firing) await torch(false);
+  } else {
+    $('camMsg').textContent = facing === 'user'
+      ? 'Kamera depan: layar yang menyala. Tekan Balik untuk lampu belakang.'
+      : 'Lampu tidak bisa dikontrol di perangkat ini: layar yang menyala.';
+  }
+}
 async function shoot() {
   if (!flash) { capture(); return; }
-  const mine = request, track = stream.getVideoTracks()[0];
+  const mine = request;
   firing = true;
-  let torch = false;
-  try {
-    if (track.getCapabilities && track.getCapabilities().torch) { await track.applyConstraints({ advanced: [{ torch: true }] }); torch = true; }
-  } catch (e) {}
-  if (!torch) $('flashLight').hidden = false;
-  await new Promise(r => setTimeout(r, 500));
+  const lamp = await torch(true);
+  if (mine !== request) return;
+  if (!lamp) $('flashLight').hidden = false;
+  await new Promise(r => setTimeout(r, 700)); // beri waktu kamera menyesuaikan cahaya
   if (mine !== request) return; // tamu sudah pindah layar
   capture();
 }
@@ -132,6 +152,7 @@ $('flash').onclick = () => {
   flash = !flash;
   $('flash').setAttribute('aria-pressed', flash);
   $('flash').querySelector('span').textContent = 'Flash ' + (flash ? 'ON' : 'OFF');
+  if (flash) flashInfo(); else { torch(false); $('camMsg').textContent = ''; }
 };
 $('shutter').onclick = () => {
   if (used() >= S.quota) { $('camMsg').textContent = 'Kuota foto Anda sudah habis. Ucapan tetap bisa dikirim.'; return; }

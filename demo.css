@@ -177,3 +177,17 @@ body.guest .phone{height:100vh;height:100dvh;min-height:0;border:0;border-radius
   #s-camera .filters i{width:34px;height:34px}
   .ratios button{min-height:28px}
 }
+
+/* Laptop: layar kamera melebar, bidik di kiri dan tombol di kanan */
+@media(min-width:1200px){
+  .phone:has(#s-camera:not([hidden])){max-width:860px;border-radius:28px}
+  #s-camera{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr auto auto auto auto auto 1fr;column-gap:20px;row-gap:12px}
+  #s-camera>.head{grid-column:1/-1}
+  #s-camera>.finder-wrap{grid-column:1;grid-row:2/-1;height:100%}
+  #s-camera>:not(.head):not(.finder-wrap){grid-column:2}
+  #s-camera>.ratios{grid-row:3;flex-wrap:wrap}
+  #s-camera>.tools{grid-row:4}
+  #s-camera>.filters{grid-row:5}
+  #s-camera>.shoot{grid-row:6}
+  #s-camera>.msg{grid-row:7}
+}
