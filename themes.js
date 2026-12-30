@@ -1,6 +1,6 @@
 // kartaraya.id - data bersama untuk demo dan katalog. Ubah di sini, keduanya ikut berubah.
 const CONFIG = {
-  whatsapp: '',            // isi nomor WhatsApp, contoh: '6281234567890'
+  whatsapp: 'https://wa.me/6285196905763',            // isi nomor WhatsApp, contoh: '6281234567890'
   instagram: 'https://instagram.com/kartaraya.id',
   couple: 'Ayu & Bima',
   date: '2027-06-12'
