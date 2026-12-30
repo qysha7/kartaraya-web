@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Koleksi 2027 | kartaraya.id</title>
+<meta name="description" content="Katalog kartaraya.id: 8 koleksi buku tamu digital, paket, tambahan, dan cara pesan.">
+<link rel="icon" href="brand/05_Favicon_website/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<header class="site-bar">
+  <a href="catalog.html"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></a>
+  <nav aria-label="Halaman"><a href="#koleksi">Koleksi</a><a href="#paket">Paket</a><a href="#pesan">Pesan</a><a href="index.html">Demo</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Signature Collection 2027</p>
+      <h1>Every guest has a story.</h1>
+      <p class="lead">Buku tamu digital berbasis QR. Tamu memindai, memotret, dan menulis doa. Semua terkumpul dalam satu album, tanpa instal aplikasi.</p>
+      <p class="actions"><a class="btn" href="#koleksi">Lihat 8 koleksi</a><a class="btn ghost" href="index.html">Coba demo</a></p>
+    </div>
+    <div class="fan" aria-hidden="true"><i style="--p:url(photos/14.webp)"></i><i style="--p:url(photos/01.webp)"></i><i style="--p:url(photos/07.webp)"></i></div>
+  </section>
+
+  <section class="steps" aria-label="Cara kerja">
+    <ol>
+      <li><b>Pilih koleksi</b><span>Tema, warna, dan nama acara Anda.</span></li>
+      <li><b>Terima kartu QR</b><span>Versi portrait dan landscape.</span></li>
+      <li><b>Tamu memindai</b><span>Memotret dan menulis ucapan.</span></li>
+      <li><b>Album terkumpul</b><span>Anda kelola dan simpan.</span></li>
+    </ol>
+  </section>
+
+  <section id="koleksi" class="block">
+    <p class="eyebrow">Koleksi</p>
+    <h2>Delapan karakter, satu cerita Anda</h2>
+    <div id="collections"></div>
+  </section>
+
+  <section id="paket" class="block">
+    <p class="eyebrow">Paket per acara</p>
+    <h2>Pilih sesuai jumlah tamu</h2>
+    <div class="plans" id="plans"></div>
+    <h3>Tambahan</h3>
+    <ul class="addons" id="addons"></ul>
+  </section>
+
+  <section id="pesan" class="block order">
+    <div>
+      <p class="eyebrow">Pemesanan</p>
+      <h2>Susun pesanan Anda</h2>
+      <form id="order">
+        <label for="oName">Nama pemesan</label><input id="oName" required maxlength="50" autocomplete="name">
+        <label for="oEvent">Nama acara / pasangan</label><input id="oEvent" required maxlength="50">
+        <label for="oDate">Tanggal acara</label><input id="oDate" type="date" required>
+        <label for="oTheme">Koleksi</label><select id="oTheme"></select>
+        <label for="oPlan">Paket</label><select id="oPlan"></select>
+        <button class="btn">Buat ringkasan pesanan</button>
+      </form>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">
+      <h3>Ringkasan</h3>
+      <pre id="text">Isi formulir untuk melihat ringkasan.</pre>
+      <p class="total" id="total"></p>
+      <div class="actions"><a class="btn" id="send" target="_blank" rel="noopener" hidden>Kirim</a><button type="button" class="btn ghost" id="copy" hidden>Salin</button></div>
+      <p id="orderMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="block faq">
+    <p class="eyebrow">Tanya jawab</p>
+    <h2>Sebelum memesan</h2>
+    <details><summary>Apakah tamu harus instal aplikasi?</summary><p>Tidak. Tamu cukup memindai QR dan membuka halaman di browser HP.</p></details>
+    <details><summary>Apa itu Mode Reveal?</summary><p>Foto disembunyikan selama acara, lalu dibuka pada waktu yang Anda tentukan.</p></details>
+    <details><summary>Bisakah tema disesuaikan?</summary><p>Bisa. Nama, tanggal, dan pilihan koleksi disesuaikan. Desain di luar koleksi masuk paket Custom.</p></details>
+    <details><summary>Apakah foto di katalog ini foto pelanggan?</summary><p>Bukan. Semua foto adalah ilustrasi buatan AI untuk menunjukkan suasana tema.</p></details>
+  </section>
+</main>
+
+<footer>
+  <img src="brand/03_Logo_bertumpuk/logo-bertumpuk-untuk-latar-terang.svg" alt="kartaraya.id">
+  <p>Every guest has a story. Every moment deserves to be kept.</p>
+</footer>
+<script src="themes.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>

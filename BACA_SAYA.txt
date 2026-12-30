@@ -1,0 +1,27 @@
+KARTARAYA.ID V6
+
+ISI
+  index.html    Demo: 6 layar tamu dan dashboard tuan rumah
+  catalog.html  Katalog: 8 koleksi, paket, tambahan, form pesanan
+  themes.js     Warna, huruf, filter 8 tema + nomor WhatsApp (dipakai keduanya)
+  catalog.js    Harga paket dan tambahan (PLANS, ADDONS)
+  brand/ photos/ vendor/   Logo resmi, foto ilustrasi, pustaka QR dan ZIP
+
+CARA PASANG (GitHub Pages / VS Code)
+  1. Cadangkan folder lama.
+  2. Ekstrak ZIP, salin SEMUA isi folder kartaraya-v6 ke folder proyek.
+     Berkas lama style.css, signature.css, collection.css tidak dipakai lagi.
+  3. Isi CONFIG.whatsapp di themes.js.
+  4. Commit dan push.
+  Coba di komputer pakai Live Server. Kamera hanya jalan di HTTPS atau localhost.
+
+SEBELUM DIPAKAI UNTUK ACARA ASLI
+  - Ini masih DEMO. Foto dan ucapan hanya tersimpan di HP masing-masing,
+    TIDAK terkumpul ke tuan rumah. Perlu server, database, penyimpanan foto,
+    dan login tuan rumah.
+  - "Mode tamu" hanya menyembunyikan menu, bukan pengaman.
+  - Harga di catalog.js masih usulan.
+  - Semua foto adalah ilustrasi AI. Foto tema Warisan Rasa memakai busana
+    bergaya Jawa, bukan busana adat Gorontalo. Ganti sebelum dipakai untuk
+    Hulondalo Royale, dan minta orang yang paham adat memeriksanya.
+  - Uji kamera, scan QR, dan cetak di HP asli.

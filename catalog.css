@@ -1,0 +1,73 @@
+body{background:#F6F1E8}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1140px;margin:auto;padding:64px 24px}
+.hero h1{font-size:clamp(46px,7vw,88px);margin:14px 0 20px}
+.lead{font-size:19px;max-width:520px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.fan{position:relative;height:460px}
+.fan i{position:absolute;top:30px;left:50%;width:220px;height:380px;margin-left:-110px;border-radius:120px 120px 10px 10px;border:7px solid #FBF8F2;background:var(--p) center/cover;box-shadow:0 24px 50px #30272340}
+.fan i:nth-child(1){transform:translateX(-120px) rotate(-9deg)}
+.fan i:nth-child(3){transform:translateX(120px) rotate(9deg)}
+.fan i:nth-child(2){top:12px;z-index:1}
+.steps{background:#302723;color:#F6F1E8;padding:30px 24px}
+.steps ol{max-width:1100px;margin:auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid #B99A78;padding-top:12px}
+.steps li::before{content:"0" counter(s);color:#B99A78;font:28px 'Cormorant Garamond',Georgia,serif;display:block}
+.steps b,.steps span{display:block}
+.block{max-width:1140px;margin:auto;padding:72px 24px 0}
+.block h2{font-size:clamp(34px,5vw,52px);margin:10px 0 30px}
+.block h3{font-size:30px;margin:30px 0 14px}
+
+/* Koleksi: lembar lookbook */
+.look{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-bottom:28px;border-radius:22px;overflow:hidden;background:var(--bg);color:var(--tx);box-shadow:0 18px 44px #30272322}
+.look:nth-child(even) .visual{order:2}
+.visual{padding:34px;display:flex;justify-content:center;background:var(--sf)}
+.visual .framed{width:250px;height:390px;background-image:var(--photo)}
+.info{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.info h3{font:400 clamp(34px,4.4vw,50px)/1.05 var(--hf);margin:0}
+.info .sub{font:italic 24px var(--hf2);color:var(--ac)}
+.dots{display:flex;gap:8px}
+.dots i{width:30px;height:30px;border-radius:50%;border:1px solid var(--ac)}
+.info dl{display:grid;grid-template-columns:90px 1fr;gap:4px 12px;margin:0;font-size:14px}
+.info dd{margin:0}
+.info .actions{margin-top:8px}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;align-items:stretch}
+.plan{background:#FBF8F2;border:1px solid #D8C7B0;border-radius:200px 200px 18px 18px;padding:54px 28px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.plan.top{background:#302723;color:#F6F1E8;border-color:#302723}
+.plan.top .btn{--ac:#B99A78;--on:#302723}
+.plan h3{margin:0;font-size:36px}
+.price{font:34px 'Cormorant Garamond',Georgia,serif}
+.plan ul{list-style:none;padding:0;margin:0 0 auto;width:100%}
+.plan li{padding:8px 0;border-top:1px solid #B99A7855;font-size:15px}
+.addons{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:30px}
+.addons li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed #B99A78}
+.addons label{display:flex;gap:10px;align-items:center;min-height:32px}
+.addons input{width:19px;height:19px;flex:none}
+
+.order{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.order form{display:flex;flex-direction:column;gap:8px}
+.order input,.order select{width:100%;padding:12px 14px;border:1px solid #B99A78;border-radius:12px;background:#FBF8F2}
+.order .btn{margin-top:10px}
+.summary{background:#FBF8F2;border:1px solid #D8C7B0;border-radius:18px;padding:26px;margin-top:64px}
+.summary h3{margin-top:0}
+.summary pre{font:15px/1.6 Jost,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.total{font:30px 'Cormorant Garamond',Georgia,serif;margin-top:8px}
+details{border-bottom:1px solid #D8C7B0;padding:14px 0}
+summary{cursor:pointer;font-size:18px;min-height:30px}
+details p{padding-top:8px}
+footer{text-align:center;padding:70px 24px 40px}
+footer img{width:210px}
+
+@media(max-width:800px){
+  .hero,.look,.order{grid-template-columns:1fr}
+  .look:nth-child(even) .visual{order:0}
+  .fan{height:420px}
+  .fan i{width:180px;height:320px;margin-left:-90px}
+  .fan i:nth-child(1){transform:translateX(-80px) rotate(-9deg)}
+  .fan i:nth-child(3){transform:translateX(80px) rotate(9deg)}
+  .hero{padding-top:36px;overflow:hidden}
+  .info{padding:28px 24px}
+  .summary{margin-top:0}
+  .block{padding-top:52px}
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Buku Tamu Digital | kartaraya.id</title>
+<meta name="description" content="Coba buku tamu digital kartaraya.id: ambil foto, tulis ucapan, lihat galeri, dan atur acara.">
+<link rel="icon" href="brand/05_Favicon_website/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="site-bar">
+  <a href="index.html"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></a>
+  <nav id="siteNav" aria-label="Halaman"><a href="index.html" aria-current="page">Demo</a><a href="catalog.html">Katalog</a></nav>
+</header>
+
+<div class="stage" id="stage">
+  <aside class="side" id="side">
+    <p class="eyebrow">Demo langsung</p>
+    <h1>Rasakan jadi tamu.</h1>
+    <p>Pilih tema, masukkan nama, lalu ambil foto. Semua tersimpan di perangkat ini saja.</p>
+    <div class="swatches" id="swatches" role="group" aria-label="Pilih tema"></div>
+    <p class="side-theme" id="sideTheme"></p>
+    <button type="button" class="btn ghost" id="openHost">Buka dashboard tuan rumah</button>
+  </aside>
+
+  <main class="phone" id="app">
+    <!-- 1. Pembuka -->
+    <form class="screen" id="s-welcome">
+      <div class="cover framed"><span class="mono coverMono"></span></div>
+      <p class="eyebrow">The wedding of</p>
+      <h2 class="couple"></h2>
+      <p class="date"></p>
+      <p class="theme-sub"></p>
+      <label class="vh" for="nama">Nama Anda</label>
+      <input id="nama" maxlength="30" autocomplete="name" placeholder="Masukkan nama Anda">
+      <button class="btn">Masuk ke Buku Tamu →</button>
+      <p class="msg" id="joinMsg" role="status"></p>
+    </form>
+
+    <!-- 2. Kamera -->
+    <section class="screen" id="s-camera" hidden>
+      <header class="head"><button type="button" class="back" data-go="welcome" aria-label="Kembali">‹</button><b class="couple"></b><span class="left" id="left"></span></header>
+      <div class="viewfinder" id="finder"><div class="hint"><p>Nyalakan kamera atau pilih foto dari galeri HP.</p><button type="button" class="btn" id="start">Buka kamera</button></div><video id="video" autoplay playsinline muted hidden></video><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><span class="count" id="count" hidden></span></div>
+      <div class="tools">
+        <button type="button" id="mirror" aria-pressed="false"><b>⇋</b><span>Mirror OFF</span></button>
+        <button type="button" id="timer"><b>◷</b><span>Timer OFF</span></button>
+        <button type="button" id="switch"><b>⟲</b><span>Ganti kamera</span></button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter foto"></div>
+      <div class="shoot">
+        <button type="button" class="round" id="upload">Upload</button>
+        <button type="button" class="shutter" id="shutter" aria-label="Ambil foto"></button>
+        <button type="button" class="round" id="native">Kamera HP</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <input type="file" id="nativeFile" accept="image/*" capture="user" hidden>
+      <p class="msg" id="camMsg" role="status"></p>
+    </section>
+
+    <!-- 3. Pratinjau -->
+    <section class="screen" id="s-preview" hidden>
+      <header class="head"><button type="button" class="back" data-go="camera" aria-label="Kembali">‹</button><b class="couple"></b><span></span></header>
+      <figure class="print"><p class="print-title theme-name"></p><img id="shot" alt="Pratinjau foto Anda"><figcaption><span class="couple"></span><span class="date"></span></figcaption></figure>
+      <div class="row"><button type="button" class="btn ghost" data-go="camera">Ambil ulang</button><button type="button" class="btn" data-go="message">Gunakan foto ✓</button></div>
+    </section>
+
+    <!-- 4. Ucapan -->
+    <form class="screen" id="s-message" hidden>
+      <header class="head"><button type="button" class="back" data-go="preview" aria-label="Kembali">‹</button><b class="couple"></b><span></span></header>
+      <span class="mono ring coverMono"></span>
+      <h2>Tulis Ucapan &amp; Doa</h2>
+      <p>Bagikan doa dan harapan terbaik untuk kami.</p>
+      <label class="vh" for="ucapan">Ucapan Anda</label>
+      <textarea id="ucapan" rows="7" maxlength="300" placeholder="Tulis ucapan Anda di sini..."></textarea>
+      <p class="counter"><span id="chars">0</span>/300</p>
+      <div class="quick" id="quick"></div>
+      <button class="btn">Kirim ke Album</button>
+      <p class="msg" id="sendMsg" role="status"></p>
+    </form>
+
+    <!-- 5. Terima kasih -->
+    <section class="screen center" id="s-thanks" hidden>
+      <span class="mono ring coverMono"></span>
+      <h2>Terima Kasih</h2>
+      <p>Ucapan dan foto Anda telah tersimpan.</p>
+      <button type="button" class="btn" data-go="gallery">Lihat galeri</button>
+      <button type="button" class="btn ghost" data-go="camera">Ambil foto lagi</button>
+    </section>
+
+    <!-- 6. Galeri -->
+    <section class="screen" id="s-gallery" hidden>
+      <header class="head"><span></span><b class="couple"></b><span></span></header>
+      <div class="pills" id="pills" role="group" aria-label="Tampilkan"><button type="button" data-show="all" aria-pressed="true">Semua</button><button type="button" data-show="photo" aria-pressed="false">Foto</button><button type="button" data-show="text" aria-pressed="false">Ucapan</button></div>
+      <p class="note" id="revealNote" hidden></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <nav class="tabs" id="tabs" hidden aria-label="Menu tamu"><button type="button" data-go="camera">Kamera</button><button type="button" data-go="gallery">Galeri</button><button type="button" data-go="message" id="tabMsg">Ucapan</button></nav>
+  </main>
+
+  <!-- Dashboard tuan rumah -->
+  <main class="dash" id="dash" hidden>
+    <div class="dash-head">
+      <div><p class="eyebrow">Dashboard tuan rumah</p><h2 class="couple"></h2><p class="theme-sub"></p></div>
+      <button type="button" class="btn ghost" id="closeHost">← Kembali ke tampilan tamu</button>
+    </div>
+    <div class="stats"><div><span>Tamu</span><b id="nGuest">0</b></div><div><span>Foto</span><b id="nPhoto">0</b></div><div><span>Ucapan</span><b id="nText">0</b></div></div>
+    <div class="cols">
+      <section class="panel">
+        <h3>Pengaturan acara</h3>
+        <label for="couple">Nama pasangan / acara</label><input id="couple" maxlength="40">
+        <label for="date">Tanggal</label><input id="date" type="date">
+        <label for="theme">Tema</label><select id="theme"></select>
+        <label for="quota">Kuota foto per tamu</label><select id="quota"><option>3</option><option>5</option><option>10</option><option>15</option></select>
+        <label class="check"><input type="checkbox" id="reveal"> Mode Reveal (foto dibuka besok 07.00, simulasi)</label>
+        <button type="button" class="btn ghost" id="zip">Unduh album (ZIP)</button>
+        <button type="button" class="link" id="reset">Hapus semua data demo</button>
+        <p class="msg" id="hostMsg" role="status"></p>
+      </section>
+      <section class="panel">
+        <h3>Kartu meja QR</h3>
+        <label for="url">Tautan untuk tamu</label><input id="url" type="url" readonly>
+        <div class="row"><button type="button" class="btn ghost" id="copy">Salin tautan</button><button type="button" class="btn ghost" id="svg">Unduh QR</button><button type="button" class="btn" id="print">Cetak kartu</button></div>
+        <div class="row"><button type="button" class="chip" data-card="port" aria-pressed="true">Portrait</button><button type="button" class="chip" data-card="land" aria-pressed="false">Landscape</button></div>
+        <div id="printArea">
+          <div class="qrcard" id="card">
+            <div><span class="logo"><img src="brand/02_Logo_horizontal/logo-horizontal-untuk-latar-terang.svg" alt="kartaraya.id"></span><h3 class="couple"></h3><p class="eyebrow">Digital guestbook</p><p class="scan">Scan untuk menulis ucapan, mengambil foto, dan berbagi kenangan bersama kami.</p></div>
+            <div class="qrbox"><div id="qr" role="img" aria-label="Kode QR tautan tamu"></div><img class="mark" src="brand/05_Favicon_website/favicon.svg" alt=""></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="panel"><h3>Moderasi album</h3><div class="grid mod" id="modGrid"></div></section>
+  </main>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="themes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

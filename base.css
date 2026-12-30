@@ -1,0 +1,49 @@
+/* Gaya bersama: tombol, bingkai tema, kartu QR */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.55 Jost,system-ui,sans-serif;background:#EFE8DC;color:#302723}
+h1,h2,h3,h4{font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #B99A78;outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;border:1px solid var(--ac,#302723);background:var(--ac,#302723);color:var(--on,#F6F1E8);font-weight:500;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:inherit}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+
+.site-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 22px;background:#F6F1E8;border-bottom:1px solid #B99A7855;color:#302723}
+.site-bar img{display:block;width:170px}
+.site-bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.site-bar nav a{color:inherit;text-decoration:none;padding:6px 0}
+.site-bar nav a[aria-current]{border-bottom:2px solid #B99A78}
+
+/* Bingkai per tema */
+.framed{position:relative;background-size:cover;background-position:center 38%}
+[data-frame=arch] .framed{border-radius:999px 999px 8px 8px;border:1px solid var(--ac);outline:1px solid var(--ac);outline-offset:7px}
+[data-frame=royal] .framed{border:3px solid var(--ac);border-radius:120px 120px 10px 10px;outline:1px solid var(--ac);outline-offset:6px;box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px var(--ac)}
+[data-frame=porcelain] .framed{border:9px double var(--ac);border-radius:48% 48% 18px 18px}
+[data-frame=journal] .framed{border-radius:0;border-top:3px solid var(--tx);border-bottom:3px solid var(--tx)}
+[data-frame=garden] .framed{border-radius:999px 999px 8px 8px;border:7px solid var(--sf);outline:2px dashed var(--ac);outline-offset:5px}
+[data-frame=noir] .framed{border-radius:999px 999px 8px 8px;outline:1px solid var(--ac);outline-offset:8px}
+[data-frame=film] .framed{border:solid #24170f;border-width:14px 26px;border-radius:4px}
+[data-frame=film] .framed::before,[data-frame=film] .framed::after{content:"";position:absolute;top:0;bottom:0;width:10px;background:repeating-linear-gradient(#E9DAC4 0 9px,transparent 9px 21px)}
+[data-frame=film] .framed::before{left:-18px}
+[data-frame=film] .framed::after{right:-18px}
+
+/* Kartu QR */
+.qrcard{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:30px 22px 24px;background:var(--bg);color:var(--tx);border:2px solid var(--ac);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--ac)}
+[data-frame=arch] .qrcard,[data-frame=noir] .qrcard,[data-frame=garden] .qrcard,[data-frame=royal] .qrcard{border-radius:150px 150px 10px 10px;padding-top:44px}
+[data-frame=film] .qrcard{border:solid #24170f;border-width:18px 12px;box-shadow:none}
+.qrcard>div:first-child{display:flex;flex-direction:column;align-items:center;gap:8px}
+.qrcard .logo{display:inline-block;background:#F6F1E8;border-radius:8px;padding:6px 12px}
+.qrcard .logo img{display:block;width:130px}
+.qrcard h3{font:italic 400 34px/1.1 var(--hf2)}
+.qrbox{position:relative;background:#fff;padding:10px;width:172px;min-height:172px;color:#302723}
+.qrbox svg{display:block;width:100%;height:auto}
+.qrbox .mark{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;background:#fff;padding:2px}
+.qrcard.land{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px;padding:22px;border-radius:14px!important}
+
+@media(max-width:520px){.qrcard.land{grid-template-columns:1fr;justify-items:center;row-gap:14px}}
