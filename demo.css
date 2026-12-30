@@ -6,18 +6,34 @@
 .swatches button{width:56px;height:56px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px #0002}
 .swatches button[aria-pressed=true]{outline:2px solid #302723;outline-offset:2px}
 
-.phone{width:100%;max-width:410px;height:min(820px,calc(100vh - 120px));min-height:640px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--tx);border:9px solid #1d1917;border-radius:48px;box-shadow:0 36px 70px #30272340}
-.screen{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;text-align:center;animation:in .45s ease both}
-.screen>*{flex:none}
-.screen h2{font:400 34px/1.1 var(--hf)}
-.center{justify-content:center;gap:18px}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.screen{animation:none}}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.msg{min-height:1.4em;font-size:14px}
-input:not([type=checkbox]),select,textarea{width:100%;background:transparent;border:1px solid var(--ac,#B99A78);border-radius:14px;padding:12px 14px}
-select option{background:#fff;color:#222}
-::placeholder{color:currentColor;opacity:.6}
+/* === TAMPILAN LAPTOP / DESKTOP === */
+.phone {
+  width: 300px;
+  max-width: 100%;
+  height: 610px;
+  max-height: 82vh;       /* selalu muat utuh di layar laptop */
+  margin: 0 auto;
+  overflow-y: auto;       /* jika konten panjang, scroll di dalam HP saja */
+  border-radius: 36px;
+}
+
+/* === TAMPILAN HP / MOBILE (lebar layar ≤ 768px) === */
+@media (max-width: 768px) {
+  .phone {
+    width: 100%;          /* penuh selebar layar HP */
+    height: auto;         /* tinggi mengikuti isi konten */
+    max-height: none;
+    border: none;         /* hilangkan bingkai hitam di HP */
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Menjaga jarak foto & tombol tetap lega di HP */
+  .phone img {
+    max-width: 100%;
+    height: auto;
+  }
+}
 
 /* Pembuka */
 .cover{height:340px;margin:6px 10px 10px;background-image:linear-gradient(transparent 55%,#0007),var(--photo);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#fff}
